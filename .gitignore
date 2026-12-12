@@ -160,5 +160,5 @@ cython_debug/
 #.idea/
 
 # Keep RevealJS static slide assets under 2026/
-!2026/index_files/libs/revealjs/dist/
-!2026/index_files/libs/revealjs/dist/**
+!2026/**/dist/
+!2026/**/dist/**
