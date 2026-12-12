@@ -1,0 +1,3172 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <title>COMP0188 · Deep Generative Modeling · Eric Wanjau</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-46b006560faeb2b7fe05db120161550b.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="section" class="slide level2 ucl-title-slide">
+<h2></h2>
+<div class="hidden">
+<p><span class="math display">\[
+\definecolor{fmcond}{RGB}{24,119,242}
+\definecolor{fmmarg}{RGB}{194,51,143}
+\definecolor{fmnet}{RGB}{27,127,75}
+\definecolor{fmdat}{RGB}{232,113,26}
+\newcommand{\cond}[1]{\textcolor{fmcond}{#1}}
+\newcommand{\marg}[1]{\textcolor{fmmarg}{#1}}
+\newcommand{\net}[1]{\textcolor{fmnet}{#1}}
+\newcommand{\dat}[1]{\textcolor{fmdat}{#1}}
+\newcommand{\pdata}{p_{\text{data}}}
+\newcommand{\pinit}{p_{\text{init}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathcal{N}}
+\]</span></p>
+</div>
+<div class="ucl-banner-bar">
+<div class="ucl-banner-term">
+<p>Computer Science • Autumn 2026</p>
+</div>
+<p><img src="assets/figs/ucl_logo.png" class="ucl-logo-img"></p>
+</div>
+<div class="ucl-title-body">
+<div class="ucl-mod-code">
+<p>COMP0188</p>
+</div>
+<div class="ucl-mod-name">
+<p>Deep Representation and Learning</p>
+</div>
+<div class="ucl-title-bottom">
+<div class="ucl-mod-sub">
+<p>Deep Generative Modeling</p>
+</div>
+<p><img src="assets/figs/lecture_qr_code.png" class="ucl-qr"></p>
+</div>
+</div>
+</section>
+<section id="section-1" class="slide level2 ucl-intro-slide">
+<h2></h2>
+<div class="ucl-banner-bar">
+<div class="ucl-banner-term">
+<p>Computer Science • Autumn 2026</p>
+</div>
+<p><img src="assets/figs/ucl_logo.png" class="ucl-logo-img"></p>
+</div>
+<div class="ucl-intro-student">
+<div class="ucl-st-name">
+<p>Eric Wanjau</p>
+</div>
+<div class="ucl-st-email">
+<p>eric.muriithi.22@ucl.ac.uk</p>
+</div>
+<div class="ucl-st-role">
+<p>PhD student at Multiscale X-ray Imaging Lab (MXI Lab)</p>
+</div>
+</div>
+<div class="ucl-ack">
+<p><strong>Acknowledgements:</strong> These slides draw on material from <a href="https://diffusion.csail.mit.edu/2026/index.html">MIT 6.S184: An Introduction to Flow Matching and Diffusion Models</a>, the <a href="https://neurips.cc/virtual/2024/tutorial/99531">Flow Matching for Generative Modeling NeurIPS 2024 Tutorial</a>, and <a href="https://arxiv.org/abs/2510.21890"><em>The Principles of Diffusion Models</em></a> book.</p>
+</div>
+</section>
+<section id="where-we-are-going" class="slide level2">
+<h2>Where we are going</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/hero_flow.mp4" width="520">
+</video>
+</div><div class="column" style="width:52%;">
+<div class="small">
+<p><strong>Part 1: flows and flow matching</strong></p>
+<ol type="1">
+<li>What is generative modeling?</li>
+<li>What came before: VAEs, GANs, normalizing flows</li>
+<li>Why flow matching?</li>
+<li>Flows and ODEs</li>
+<li>Probability paths</li>
+<li>Conditional &amp; marginal vector fields</li>
+<li>Training with conditional flow matching</li>
+</ol>
+<p><strong>Part 2: guidance, scaling up and perspectives</strong></p>
+</div>
+<div class="keybox smaller">
+<p>Notebook with every animation: <code>flow_matching_artefacts.ipynb</code>. Section titles match these slides.</p>
+</div>
+</div></div>
+</section>
+<section>
+<section id="what-is-generative-modeling" class="title-slide slide level1 center">
+<h1>What is generative modeling?</h1>
+
+</section>
+<section id="flow-and-diffusion-models-are-everywhere" class="slide level2">
+<h2>Flow and diffusion models are everywhere</h2>
+<div class="domains">
+<div class="dom">
+<p><img src="assets/media/image_gen.jpg"></p>
+<div class="lab">
+<p><strong>Images</strong> <br> <span class="math inline">\(z \in \R^{H\times W\times 3}\)</span></p>
+</div>
+</div>
+<div class="dom">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/media/video_gen.mp4">
+</video>
+<div class="lab">
+<p><strong>Video</strong> <br> <span class="math inline">\(z \in \R^{T\times H\times W\times 3}\)</span></p>
+</div>
+</div>
+<div class="dom">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/media/protein_gen.mp4">
+</video>
+<div class="lab">
+<p><strong>Proteins</strong> (atom positions) <br> <span class="math inline">\(z \in \R^{N\times 3}\)</span></p>
+</div>
+</div>
+<div class="dom">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/media/climate_corrdiff.mp4">
+</video>
+<div class="lab">
+<p><strong>Weather &amp; climate</strong> (fields on a grid) <br> <span class="math inline">\(z \in \R^{C\times H\times W}\)</span></p>
+</div>
+</div>
+<div class="dom tall wide">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/media/robot_policy.mp4">
+</video>
+<div class="lab">
+<p><strong>Robotics</strong> (actions, given camera + instruction) <br> <span class="math inline">\(z \in \R^{T\times d_{\text{act}}}\)</span></p>
+</div>
+</div>
+<div class="dom wide tall">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/media/text_gemma.mp4">
+</video>
+<div class="lab">
+<p><strong>Text</strong> (tokens: discrete!) · Gemini Diffusion <br> <span class="math inline">\(z \in \{1,\dots,V\}^{L}\)</span></p>
+</div>
+</div>
+</div>
+<div class="keybox fragment domkey">
+<p><strong>Key idea 1.</strong> Whatever the domain, the object we generate is a vector <span class="math inline">\(z\in\R^d\)</span>, and one recipe (noise <span class="math inline">\(\to\)</span> data) covers them all.</p>
+</div>
+<div class="cite">
+<p>Images, video, robotics: FLUX 3 · Proteins: Proteina (NVIDIA) · Climate: CorrDiff (NVIDIA) · Text: Gemini Diffusion (Google DeepMind)</p>
+</div>
+</section>
+<section id="the-generative-modeling-problem-realistic-generation" class="slide level2">
+<h2>The generative modeling problem: Realistic Generation</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<div class="gmtext">
+<p>We have a <strong>finite dataset</strong> from an underlying distribution: <span class="math display">\[z_1,\dots,z_N \sim \dat{\pdata}.\]</span> But we <strong>do not know</strong> <span class="math inline">\(\pdata\)</span>: no formula for it, and no direct procedure for drawing new samples from it.</p>
+<div class="fragment" data-fragment-index="1">
+<p><strong>Goal.</strong> Learn a model <span class="math inline">\(p_\theta\)</span> that produces <strong>new</strong> samples whose statistics resemble the data. After training, we denote the learned parameters by <span class="math inline">\(\theta^\ast\)</span> and hope that, in the aspects relevant to generation, <span class="math inline">\(p_{\theta^\ast} \approx \dat{\pdata}\)</span>.</p>
+<div class="keybox yellow">
+<p><strong>Key idea 2.</strong> Once the model is trained, generation simply means drawing a new sample <span class="math inline">\(z \sim p_{\theta^\ast}\)</span>.</p>
+</div>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p><strong>How?</strong> Sampling a Gaussian is easy, so learn a map <span class="math inline">\(\Phi\)</span> that <strong>transports</strong> it: <span class="math display">\[X_0 \sim \pinit = \mathcal N(0, I), \qquad X_1 = \Phi(X_0) \sim \pdata .\]</span></p>
+</div>
+</div>
+</div><div class="column" style="width:55%;">
+<div class="r-stack">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/gm_problem_data.mp4" style="width:100%;max-width:none;max-height:none;margin:0;border-radius:0">
+</video>
+<p><img src="assets/figs/gm_problem_transport.png" class="fragment" data-fragment-index="2" style="width:100%;max-width:none;max-height:none;margin:0"></p>
+</div>
+</div></div>
+</section>
+<section id="the-generative-modeling-problem-controllable-generation" class="slide level2">
+<h2>The generative modeling problem: Controllable Generation</h2>
+<div class="center">
+<p>“explain flow matching” <span class="math inline">\(\;\Longrightarrow\;\)</span> <span class="math inline">\(z \sim \pdata(\,\cdot \mid y\,)\)</span></p>
+</div>
+<div class="columns" style="margin-top:0.4em;">
+<div class="column" style="width:45%;">
+<div class="fragment">
+<div class="keybox small">
+<p><strong>Key idea 3.</strong> Guided generation = sampling from a <strong>conditional</strong> distribution <span class="math inline">\(\pdata(z\mid y)\)</span> for a prompt / label <span class="math inline">\(y\)</span>.</p>
+</div>
+</div>
+<div class="fragment">
+<div class="small">
+<p>Techniques for unconditional generation carry over almost unchanged. For most of today we focus on <strong>unconditional</strong> <span class="math inline">\(\pdata(z)\)</span>; guidance (and <em>classifier-free guidance</em>) closes Part 2.</p>
+</div>
+</div>
+</div><div class="column" style="width:55%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/media/explainer_flux3.mp4" style="width:100%;border-radius:8px">
+</video>
+<div class="smaller center muted">
+<p>FLUX 3 · generated from prompt <em>“explain flow matching”</em></p>
+</div>
+</div></div>
+</section>
+<section id="how-would-we-fit-p_theta" class="slide level2">
+<h2>How would we fit <span class="math inline">\(p_\theta\)</span>?</h2>
+<div class="fit-goal">
+<p>Pick a divergence and minimise it: <span class="math inline">\(\;\theta^\ast \in \arg\min_\theta \mathcal D(\pdata, p_\theta)\)</span>.</p>
+</div>
+<div class="paradigms">
+<div class="group direct">
+<p><strong>Direct map</strong> (one-shot) · VAEs, GANs</p>
+</div>
+<div class="group markov">
+<p><strong>Continuous-time Markov process</strong> (iterative) · Flow &amp; Diffusion</p>
+</div>
+<div class="pcard">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/paradigm_direct.mp4">
+</video>
+<div class="plab">
+<p><strong>Direct transformation</strong> <br> <span class="math inline">\(X_1 = G_\theta(X_0)\)</span></p>
+</div>
+</div>
+<div class="pcard">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/paradigm_flow.mp4">
+</video>
+<div class="plab">
+<p><strong>Smooth flow (ODE · Euler)</strong> <br> <span class="math inline">\(X_{t+h} = X_t + h\,u^\theta_t(X_t)\)</span></p>
+</div>
+</div>
+<div class="pcard">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/paradigm_diffusion.mp4">
+</video>
+<div class="plab">
+<p><strong>Stochastic flow (SDE · Euler–Maruyama)</strong> <br> <span class="math inline">\(X_{t+h} = X_t + h\,u^\theta_t(X_t) + \sigma_t\sqrt{h}\,\epsilon\)</span></p>
+</div>
+</div>
+</div>
+<div class="keybox yellow paradigms-takeaway">
+<p><strong>Direct map:</strong> one hard map from noise to data &nbsp; <strong>vs.</strong> &nbsp; <strong>Flow / Diffusion:</strong> many small, easy steps (<span class="math inline">\(\epsilon \sim \N(0, I)\)</span>).</p>
+</div>
+</section></section>
+<section>
+<section id="what-came-before" class="title-slide slide level1 center">
+<h1>What came before</h1>
+
+</section>
+<section id="traditional-variational-autoencoders-vaes" class="slide level2 smaller">
+<h2>Traditional Variational autoencoders (VAEs)</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Encoder <span class="math inline">\(q_\phi(z_\ell\mid x)\)</span>, decoder <span class="math inline">\(p_\theta(x\mid z_\ell)\)</span>, prior <span class="math inline">\(p(z_\ell)=\N(0,I)\)</span>. Maximise the <strong>evidence lower bound</strong>:</p>
+<p><span class="math display">\[
+\mathcal L_{\text{ELBO}} =
+\underbrace{\E_{q_\phi(z_\ell|x)}\big[\log p_\theta(x\mid z_\ell)\big]}_{\text{reconstruct}}
+-\underbrace{D_{\mathrm{KL}}\big(q_\phi(z_\ell\mid x)\,\|\,p(z_\ell)\big)}_{\text{stay close to prior}}
+\]</span></p>
+<div class="fragment">
+<div class="vaelist">
+<ul>
+<li>✅ <strong>Structured, accessible latent space:</strong> The explicit encoder plus KL regularization produces a smooth, continuous latent space ideal for interpolation, representation learning, and compression (as in Latent Diffusion).</li>
+<li>❌ <strong>Blurry, over-smoothed samples:</strong> A Gaussian decoder reduces to pixel-wise MSE, which minimizes loss by averaging uncertain sharp edges into blur; a restrictive prior / loose ELBO compounds this by dropping fine detail and forcing latents to overlap.</li>
+<li>❌ <strong>Posterior collapse:</strong> If the KL penalty dominates (or the decoder is powerful enough on its own), the encoder outputs pure prior noise <span class="math inline">\(\mathcal{N}(0, I)\)</span> for every input, making <span class="math inline">\(z_\ell\)</span> uninformative, so the decoder learns to ignore it.</li>
+</ul>
+</div>
+<div class="fragment">
+<div class="keybox yellow vaekey">
+<p>Lives on as the <strong>autoencoder of latent diffusion</strong> (Stable Diffusion, FLUX).</p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<p><img data-src="assets/figs/vae_diagram.png" style="margin-bottom:0.35em;;width:100.0%"></p>
+<p><img data-src="assets/figs/vae_samples.png" style="width:100.0%"></p>
+<div class="smaller center muted">
+<p>A small VAE on the checkerboard: sharp edges get smeared.</p>
+</div>
+</div></div>
+</section>
+<section id="generative-adversarial-networks-gans" class="slide level2 smaller">
+<h2>Generative adversarial networks (GANs)</h2>
+<div class="columns">
+<div class="column" style="width:54%;">
+<div class="gantext">
+<p>The generator aims to create realistic samples <span class="math inline">\(G_\theta(x_0)\)</span> from random noise <span class="math inline">\(x_0 \sim \pinit\)</span>, while the discriminator <span class="math inline">\(D\)</span> attempts to distinguish between real samples <span class="math inline">\(x \sim \pdata\)</span> and generated samples <span class="math inline">\(G_\theta(x_0)\)</span>:</p>
+<p><img data-src="assets/figs/gan_diagram.png" style="max-height:175px;width:auto;max-width:100%;display:block;margin:0.15em auto;"></p>
+<p><span class="math display">\[
+\min_{G_\theta}\max_{D}\; \E_{x\sim\pdata}[\log D(x)] + \E_{x_0\sim \pinit}[\log(1-D(G_\theta(x_0)))]
+\]</span></p>
+<div class="fragment" data-fragment-index="1">
+<div class="ganlist">
+<ul>
+<li>✅ sharp samples, one network evaluation to sample</li>
+<li>❌ <strong>min–max game</strong>: unstable, sensitive to hyper-parameters</li>
+<li>❌ <strong>mode collapse</strong>: covers a few modes and hops between them</li>
+</ul>
+</div>
+</div>
+<div class="fragment" data-fragment-index="3">
+<div class="keybox yellow accentkey">
+<p>GANs have since been revived as an <strong>auxiliary component</strong> to enhance other generative models.</p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:46%;">
+<div class="fragment" data-fragment-index="2">
+<p><img data-src="assets/figs/diffusion_vs_gans.jpg" style="max-height:500px;object-fit:contain;display:block;margin:0 auto;;width:100.0%"></p>
+<div class="smaller center muted">
+<p>Left: BigGAN-deep · Right: Diffusion (ADM-G). GANs show less diversity than diffusion (<em>Diffusion Models Beat GANs</em>, Dhariwal &amp; Nichol 2021).</p>
+</div>
+</div>
+</div></div>
+</section>
+<section id="what-we-want-from-a-generative-model" class="slide level2">
+<h2>What we want from a generative model</h2>
+<div class="wrap-anims">
+<div class="wcard">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/paradigm_direct.mp4">
+</video>
+<div class="wlab">
+<p><strong>Direct map</strong> (VAEs, GANs) · <span class="math inline">\(X_1 = G_\theta(X_0)\)</span></p>
+</div>
+</div>
+<div class="wcard">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/paradigm_flow.mp4">
+</video>
+<div class="wlab">
+<p><strong>Smooth flow (ODE)</strong> · <span class="math inline">\(X_{t+h} = X_t + h\,u^\theta_t(X_t)\)</span></p>
+</div>
+</div>
+<div class="wcard">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/paradigm_diffusion.mp4">
+</video>
+<div class="wlab">
+<p><strong>Stochastic flow (SDE)</strong> · <span class="math inline">\(X_{t+h} = X_t + h\,u^\theta_t(X_t) + \sigma_t\sqrt{h}\,\epsilon\)</span></p>
+</div>
+</div>
+</div>
+<div class="wrap-table">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: center;">VAE</th>
+<th style="text-align: center;">GAN</th>
+<th style="text-align: center;"><strong>flow matching / diffusion</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sample quality</td>
+<td style="text-align: center;">❌ blurry</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>stable, simple training</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌ min–max</td>
+<td style="text-align: center;">✅ <strong>plain regression</strong></td>
+</tr>
+<tr class="odd">
+<td>free architecture</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>covers all modes</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>cost to train</td>
+<td style="text-align: center;">low</td>
+<td style="text-align: center;">low</td>
+<td style="text-align: center;"><strong>low (simulation-free)</strong></td>
+</tr>
+<tr class="even">
+<td>cost to sample</td>
+<td style="text-align: center;">1 step</td>
+<td style="text-align: center;">1 step</td>
+<td style="text-align: center;">❌ many steps (10–50)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cite" style="margin-top:0.25em;">
+<p>Lipman et al.&nbsp;2022; Liu et al.&nbsp;2022; Albergo &amp; Vanden-Eijnden 2022</p>
+</div>
+</section></section>
+<section>
+<section id="what-is-flow-matching-the-big-picture" class="title-slide slide level1 center">
+<h1>What is flow matching? The big picture</h1>
+
+</section>
+<section id="the-recipe-in-three-lines" class="slide level2">
+<h2>The recipe in three lines</h2>
+<div class="columns">
+<div class="column" style="width:47%;">
+<div class="recipetext">
+<div class="fragment" data-fragment-index="1">
+<div class="keybox blue">
+<p><strong>1. Corrupt.</strong> Pick data <span class="math inline">\(\dat{z}\sim\pdata\)</span>, noise <span class="math inline">\(\epsilon\sim\N(0,I)\)</span>, and <span class="math inline">\(t\sim U[0,1]\)</span>: <span class="math display">\[x_t = t\,\dat{z} + (1 - t)\,\epsilon\]</span></p>
+</div>
+</div>
+<div class="fragment" data-fragment-index="2">
+<div class="keybox yellow">
+<p><strong>2. Learn.</strong> Regress a network <span class="math inline">\(\net{u^\theta_t}\)</span> onto the target velocity <span class="math inline">\(\cond{\dat{z} - \epsilon}\)</span>: <span class="math display">\[\mathcal L(\theta) = \big\|\net{u^\theta_t}(x_t) - (\dat{z} - \epsilon)\big\|^2\]</span></p>
+</div>
+</div>
+<div class="fragment" data-fragment-index="3">
+<div class="keybox">
+<p><strong>3. Generate.</strong> Start from <span class="math inline">\(X_0\sim\N(0,I)\)</span> and step along the predicted velocity: <span class="math display">\[X_{t+h} = X_t + h\,\net{u^\theta_t}(X_t)\]</span></p>
+</div>
+</div>
+<div class="fragment" data-fragment-index="4">
+<div class="muted" style="margin-top:0.35em;">
+<p>The rest of Part 1 makes this precise and explains why simple regression learns <em>exactly</em> the right velocity.</p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:53%;">
+<div class="r-stack">
+<p><img src="assets/figs/cfm_recipe_static.png" style="width:100%;max-width:none;max-height:none;margin:0;border-radius:8px;"></p>
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/cfm_recipe.mp4" class="fragment" data-fragment-index="4" style="width:100%;max-width:none;max-height:none;margin:0;border-radius:8px;">
+</video>
+</div>
+<div class="smaller center muted">
+<p>Conditional flow matching: corrupt <span class="math inline">\(\to\)</span> regress velocity <span class="math inline">\(\to\)</span> sample via Euler steps.</p>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="flows-vector-fields-and-odes" class="title-slide slide level1 center">
+<h1>Flows, vector fields and ODEs</h1>
+
+</section>
+<section id="flow-as-a-generative-model" class="slide level2 smaller">
+<h2>Flow as a generative model</h2>
+<div class="columns" style="margin-top:0.7em;align-items:center;">
+<div class="column" style="width:50%;">
+<div class="flow-s15">
+<p>A <strong>flow</strong> is a continuous-time warping <span class="math inline">\(\psi_t : \R^d \to \R^d\)</span> (<span class="math inline">\(t \in [0, 1]\)</span>, <span class="math inline">\(\psi_0(x) = x\)</span>) that transports noise to data:</p>
+<p><span class="math display">\[
+X_t = \psi_t(X_0), \qquad X_0 \sim \pinit \;\longrightarrow\; X_1 = \psi_1(X_0) \sim \pdata
+\]</span></p>
+<div class="fragment">
+<p><strong>Markov property:</strong> <span class="math inline">\(\;X_{t+h} = \psi_{t+h\mid t}(X_t)\)</span></p>
+</div>
+<div class="fragment">
+<div class="keybox pink" style="margin:0;padding:0.6em 0.95em;">
+<p><strong>Disadvantage:</strong> Valid flows must be <strong>invertible and non-crossing</strong>: they live in a constrained, <strong>non-linear</strong> space (averaging two flows breaks validity), so <span class="math inline">\(\psi_t\)</span> is hard to parameterize directly with a free network.</p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/flow_warping.mp4" style="width:100%;border-radius:8px">
+</video>
+<div class="smaller center muted">
+<p>A nonlinear flow <span class="math inline">\(\psi_t\)</span> warps space to transform <span class="math inline">\(X_0 \sim \pinit\)</span> into <span class="math inline">\(X_1 \sim \pdata\)</span>.</p>
+</div>
+</div></div>
+</section>
+<section id="flow-velocity" class="slide level2 smaller">
+<h2>Flow = Velocity</h2>
+<div class="columns" style="margin-top:0.35em;align-items:center;">
+<div class="column" style="width:55%;">
+<div class="flow-slide-text">
+<p>A <strong>vector field</strong> (velocity) gives a local direction at every point and time: <span class="math display">\[
+u : \R^d \times [0, 1] \to \R^d, \qquad (x, t) \mapsto u_t(x)
+\]</span></p>
+<div class="fragment">
+<div class="flow-eq-bridge">
+<div class="flow-bridge-diag">
+<div class="flow-bridge-node">
+<span class="fsub">Flow</span><br><span class="math inline">\(\psi_t(x)\)</span>
+</div>
+<div class="flow-bridge-arrows">
+<p><span class="flow-bridge-lbl" style="color:#C2338F;">Solve ODE</span> <svg width="42" height="40" viewbox="0 0 46 44" aria-hidden="true"><line x1="13" y1="40" x2="13" y2="10" stroke="#C2338F" stroke-width="3.5" stroke-linecap="round"></line><polygon points="13,2 6,13 20,13" fill="#C2338F"></polygon><line x1="33" y1="4" x2="33" y2="34" stroke="#1877F2" stroke-width="3.5" stroke-linecap="round"></line><polygon points="33,42 26,31 40,31" fill="#1877F2"></polygon></svg> <span class="flow-bridge-lbl" style="color:#1877F2;">Differentiate</span></p>
+</div>
+<div class="flow-bridge-node">
+<span class="math inline">\(u_t(x)\)</span><br><span class="fsub">Velocity</span>
+</div>
+</div>
+<div class="keybox flow-ode-box">
+<p><span class="flow-ode-lbl" style="color:#1877F2;">Differentiate</span> <span class="math inline">\(\displaystyle \frac{d}{dt}\psi_t(x) = u_t\big(\psi_t(x)\big)\)</span></p>
+<p><span class="flow-ode-lbl" style="color:#C2338F;margin-top:0.45em;">Solve ODE (integrate)</span> <span class="math inline">\(\displaystyle \psi_t(x) = x + \int_0^t u_s\big(\psi_s(x)\big)\,ds\)</span></p>
+</div>
+</div>
+</div>
+<div class="fragment">
+<ul>
+<li>✅ <strong>Pros:</strong> velocities live in an <strong>unconstrained linear space</strong>: any network works, and velocities can be averaged</li>
+<li>❌ <strong>Cons:</strong> must <strong>simulate the ODE</strong> to sample</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/flow_velocity.mp4" style="width:100%;border-radius:8px">
+</video>
+<div class="smaller center muted">
+<p>The local velocity field <span class="math inline">\(u_t(x)\)</span> (blue arrows) guides every point of the flow.</p>
+</div>
+</div></div>
+</section>
+<section id="velocity-generates-a-probability-path" class="slide level2 smaller">
+<h2>Velocity generates a probability path</h2>
+<div class="columns" style="margin-top:0.65em;align-items:center;">
+<div class="column" style="width:50%;">
+<div class="flow-s15">
+<p>Starting from <span class="math inline">\(X_0 \sim p_0 = \pinit\)</span>, the flow <span class="math inline">\(\psi_t\)</span> warps the initial distribution over time into a <strong>marginal probability path</strong> <span class="math inline">\(p_t\)</span> (<span class="math inline">\(t \in [0, 1]\)</span>).</p>
+<div class="fragment">
+<div class="keybox blue" style="margin:0;padding:0.55em 0.9em;">
+<p><strong>Velocity <span class="math inline">\(u_t\)</span> generates <span class="math inline">\(p_t\)</span></strong> if its flow <span class="math inline">\(\psi_t\)</span> satisfies: <span class="math display">\[X_0 \sim p_0 \;\Longrightarrow\; X_t = \psi_t(X_0) \sim p_t \qquad \forall\, t \in [0, 1]\]</span></p>
+</div>
+</div>
+<div class="fragment">
+<p>At every time <span class="math inline">\(t\)</span>, a sample <span class="math inline">\(X_t\)</span> pushed along <span class="math inline">\(u_t\)</span> follows <span class="math inline">\(p_t\)</span>, smoothly transforming <span class="math inline">\(\pinit\)</span> into <span class="math inline">\(\pdata\)</span>.</p>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/flow_prob_path.mp4" style="width:100%;border-radius:8px">
+</video>
+<div class="smaller center muted">
+<p>The velocity field <span class="math inline">\(u_t\)</span> warps <span class="math inline">\(\pinit\)</span> along a probability path <span class="math inline">\(p_t\)</span> to <span class="math inline">\(\pdata\)</span>.</p>
+</div>
+</div></div>
+</section>
+<section id="flow-matching" class="slide level2 smaller">
+<h2>Flow Matching</h2>
+<p><img data-src="assets/figs/flow_matching_overview.png" style="max-height:295px;width:auto;max-width:100%;display:block;margin:0.1em auto 0.3em auto;"></p>
+<div class="fm-two-box">
+<div class="fragment">
+<div class="keybox yellow">
+<p><strong>Train</strong> a velocity network <span class="math inline">\(\net{u^\theta_t}\)</span> that generates a probability path <span class="math inline">\(p_t\)</span> such that:</p>
+<ul>
+<li>at <span class="math inline">\(t = 0\)</span>: <span class="math inline">\(p_0 = \pinit\)</span> (<span class="math inline">\(X_0 \sim \pinit\)</span>)</li>
+<li>at <span class="math inline">\(t = 1\)</span>: <span class="math inline">\(p_1 = \pdata\)</span> (<span class="math inline">\(X_1 \sim \pdata\)</span>)</li>
+</ul>
+</div>
+</div>
+<div class="fragment">
+<div class="keybox">
+<p><strong>Sample</strong> by drawing <span class="math inline">\(X_0 \sim \pinit\)</span> and solving the ODE from <span class="math inline">\(t = 0\)</span> to <span class="math inline">\(t = 1\)</span> to obtain <span class="math inline">\(X_1 \sim \pdata\)</span>:</p>
+<p><span class="math display">\[\frac{dX_t}{dt} = \net{u^\theta_t}(X_t)\]</span></p>
+<p>Integrate with any numerical ODE solver (e.g.&nbsp;<strong>Euler’s method</strong>: <span class="math inline">\(\;X_{t+h} = X_t + h\,\net{u^\theta_t}(X_t)\)</span>).</p>
+</div>
+</div>
+</div>
+</section>
+<section id="section-2" class="slide level2 center qslide">
+<h2></h2>
+<div class="qslide-wrap">
+<p><strong>How do we train a vector field <span class="math inline">\(\net{u^\theta_t}\)</span> that follows the marginal probability path so that <span class="math inline">\(X_1 \sim \pdata\)</span>?</strong></p>
+<div class="fragment">
+<p>We need a <strong>target vector field</strong> <span class="math inline">\(\marg{u^{\text{target}}_t}\)</span> to regress onto:</p>
+<p><span class="math display">\[
+\mathcal L_{\text{FM}}(\theta) = \E_{t \sim \mathcal U[0,1],\; x \sim \marg{p_t}}\!\Big[\,\big\|\net{u^\theta_t}(x) - \marg{u^{\text{target}}_t}(x)\big\|^2\,\Big]
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="building-utexttarget_t-conditional-path-vector-field" class="slide level2 smaller">
+<h2>Building <span class="math inline">\(u^{\text{target}}_t\)</span>: conditional path &amp; vector field</h2>
+<div class="columns" style="margin-top:0.45em;align-items:center;">
+<div class="column" style="width:56%;">
+<div class="build-cond-col">
+<div>
+<p>Start small: a <strong>conditional probability path</strong> toward a <strong>single data point</strong> <span class="math inline">\(\dat{z}\)</span>: <span class="math display">\[
+\cond{p_t(\cdot\mid z)}:\qquad p_0(\cdot\mid z) = \pinit, \qquad p_1(\cdot\mid z) = \delta_z
+\]</span></p>
+</div>
+<div class="fragment">
+<div class="keybox blue">
+<p><strong>Gaussian conditional path</strong> (<span class="math inline">\(\pinit = \N(0, I)\)</span>): <span class="math display">\[\cond{p_t(\cdot\mid z)} = \N\big(\alpha_t z,\;\beta_t^2 I\big),\qquad \alpha_0=\beta_1=0,\quad \alpha_1=\beta_0=1\]</span> <strong>CondOT:</strong> <span class="math inline">\(\alpha_t = t,\ \beta_t = 1-t\)</span>. Sampling: <span class="math inline">\(\;x_t = \alpha_t z + \beta_t\epsilon\)</span>.</p>
+</div>
+</div>
+<div class="fragment">
+<p>A <strong>conditional vector field</strong> <span class="math inline">\(\cond{u^{\text{target}}_t(\cdot\mid z)}\)</span> generates <span class="math inline">\(\cond{p_t(\cdot\mid z)}\)</span> if: <span class="math display">\[
+X_0 \sim \pinit,\quad \frac{d}{dt}X_t = \cond{u^{\text{target}}_t(X_t\mid z)} \;\Longrightarrow\; X_t \sim \cond{p_t(\cdot\mid z)} \quad (0 \le t \le 1)
+\]</span></p>
+</div>
+<div class="fragment">
+<div class="keybox blue">
+<p><strong>Closed form</strong> along <span class="math inline">\(x_t = \alpha_t z + \beta_t \epsilon\)</span> (<span class="math inline">\(\epsilon \sim \N(0, I)\)</span>): <span class="math display">\[\cond{u^{\text{target}}_t(x_t\mid z)} = \dot\alpha_t z + \dot\beta_t \epsilon \;\overset{\text{CondOT}}{=}\; z - \epsilon\]</span></p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:44%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/cond_prob_path_vf.mp4" style="width:100%;border-radius:8px">
+</video>
+<div class="smaller center muted">
+<p>Conditional path <span class="math inline">\(\cond{p_t(\cdot\mid z)}\)</span> and field <span class="math inline">\(\cond{u^{\text{target}}_t(x\mid z)}\)</span> contracting onto a single target point <span class="math inline">\(\dat{z}\)</span>.</p>
+</div>
+<div class="fragment">
+<div class="keybox yellow accentkey" style="margin:0.55em 0 0 0;padding:0.45em 0.8em;font-size:0.84em;line-height:1.34;">
+<p><strong>Catch:</strong> Following <span class="math inline">\(\cond{u^{\text{target}}_t(\cdot\mid z)}\)</span> collapses every noise sample onto one fixed point <span class="math inline">\(\dat{z}\)</span> (<span class="math inline">\(\delta_z\)</span>). We don’t want to reproduce a single point; we want to generate samples from <strong><span class="math inline">\(\pdata\)</span></strong>.</p>
+</div>
+</div>
+</div></div>
+</section>
+<section id="building-utexttarget_t-marginal-path-vector-field" class="slide level2 smaller">
+<h2>Building <span class="math inline">\(u^{\text{target}}_t\)</span>: marginal path &amp; vector field</h2>
+<div class="columns" style="margin-top:0.15em;align-items:center;">
+<div class="column" style="width:42%;">
+<div class="build-target-text">
+<p>Average over the data (<span class="math inline">\(z \sim \pdata\)</span>, then <span class="math inline">\(x \sim \cond{p_t(\cdot\mid z)}\)</span>): <span class="math display">\[
+\marg{p_t(x)} = \int \cond{p_t(x\mid z)}\;\pdata(z)\,dz
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\marg{p_0} = \pinit\)</span> and <span class="math inline">\(\marg{p_1} = \pdata\)</span>: noise turns into data ✓</li>
+<li><strong>easy to sample</strong> <span class="math inline">\(\marg{p_t}\)</span>: <span class="math inline">\(\;x_t = t z + (1-t)\epsilon\)</span></li>
+</ul>
+</div>
+</div><div class="column" style="width:58%;">
+<div class="marg-anim-pair">
+<div class="mvid">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/cond_prob_path_vf.mp4">
+</video>
+<div class="mlab">
+Single point <span class="math inline">\(\dat{z}\)</span>
+</div>
+</div>
+<div class="marr">
+<span class="math inline">\(\longrightarrow\)</span><br><span>over all</span><br><span class="math inline">\(z \sim \pdata\)</span>
+</div>
+<div class="mvid">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/flow_prob_path.mp4">
+</video>
+<div class="mlab">
+Marginal <span class="math inline">\(\marg{p_t}\)</span>, <span class="math inline">\(\marg{u^{\text{target}}_t}\)</span>
+</div>
+</div>
+</div>
+</div></div>
+<div class="fragment">
+<div class="keybox pink build-marg-box">
+<p><strong>Marginal target vector field</strong> (marginalisation trick): <span class="math display">\[\marg{u^{\text{target}}_t(x)} = \int \cond{u^{\text{target}}_t(x\mid z)}\;\underbrace{\frac{\cond{p_t(x\mid z)}\,\pdata(z)}{\marg{p_t(x)}}}_{\text{posterior } p(z\mid x,t)}\;dz\]</span></p>
+</div>
+</div>
+<div class="fragment">
+<div class="keybox yellow accentkey build-marg-box">
+<p>We now have a <strong>target vector field</strong> <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span> that generates the marginal probability path <span class="math inline">\(\marg{p_t}\)</span>: <span class="math inline">\(\;X_0 \sim \pinit,\;\frac{d}{dt}X_t = \marg{u^{\text{target}}_t(X_t)} \;\Rightarrow\; X_t \sim \marg{p_t}\)</span> (in particular <span class="math inline">\(X_1 \sim \pdata\)</span>).</p>
+</div>
+</div>
+</section></section>
+<section>
+<section id="training-learning-the-marginal-vector-field" class="title-slide slide level1 center">
+<h1>Training: Learning the Marginal Vector Field</h1>
+
+</section>
+<section id="the-flow-matching-loss" class="slide level2 smaller">
+<h2>The flow matching loss</h2>
+<div class="fm-loss-slide">
+<p>The goal of flow matching is to train the neural network <span class="math inline">\(\net{u^\theta_t}\)</span> such that <span class="math inline">\(\net{u^\theta_t} \approx \marg{u^{\text{target}}_t}\)</span>. An intuitive way to achieve this is mean-squared error, the <strong>flow matching loss</strong>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal L_{\text{FM}}(\theta)
+&amp;= \E_{t\sim \mathcal U[0,1],\; x\sim \marg{p_t}}\!\Big[\big\|\net{u^\theta_t(x)} - \marg{u^{\text{target}}_t(x)}\big\|^2\Big] \\[4pt]
+&amp;\overset{\text{(i)}}{=} \E_{t\sim \mathcal U[0,1],\; z\sim \pdata,\; x\sim \cond{p_t(\cdot\mid z)}}\!\Big[\big\|\net{u^\theta_t(x)} - \marg{u^{\text{target}}_t(x)}\big\|^2\Big]
+\end{aligned}
+\]</span></p>
+<p>where <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span> is the marginal target vector field:</p>
+<div class="fm-utarget-row">
+<div>
+<p><span class="math display">\[
+\marg{u^{\text{target}}_t(x)} = \int \cond{u^{\text{target}}_t(x\mid z)}\;\frac{\cond{p_t(x\mid z)}\,\pdata(z)}{\marg{p_t(x)}}\;dz
+\]</span></p>
+</div>
+<p><span class="fragment fm-red-x" data-fragment-index="1" title="Intractable"><svg width="34" height="34" viewbox="0 0 36 36" aria-hidden="true"><line x1="7" y1="7" x2="29" y2="29" stroke="#D93025" stroke-width="5.5" stroke-linecap="round"></line><line x1="29" y1="7" x2="7" y2="29" stroke="#D93025" stroke-width="5.5" stroke-linecap="round"></line></svg></span></p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<div class="keybox blue fm-loss-cfm">
+<p>But we <em>can</em> compute <span class="math inline">\(\cond{u^{\text{target}}_t(x\mid z)}\)</span> in closed form. So regress onto that instead: <span class="math display">\[
+\mathcal L_{\text{CFM}}(\theta) = \E_{t\sim \mathcal U[0,1],\; z\sim \pdata,\; x\sim \cond{p_t(\cdot\mid z)}}\!\Big[\big\|\net{u^\theta_t(x)} - \cond{u^{\text{target}}_t(x\mid z)}\big\|^2\Big]
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="the-flow-matching-loss-1" class="slide level2 smaller">
+<h2>The flow matching loss</h2>
+<div class="columns" style="margin-top:0.4em;align-items:center;">
+<div class="column" style="width:52%;">
+<div class="cfm-intuition-col">
+<div class="keybox blue" style="margin:0;padding:0.42em 0.8em;font-size:0.92em;">
+<p><span class="math display">\[\mathcal L_{\text{CFM}}(\theta) = \E_{t\sim \mathcal U[0,1],\; z\sim \pdata,\; x\sim \cond{p_t(\cdot\mid z)}}\!\Big[\big\|\net{u^\theta_t(x)} - \cond{u^{\text{target}}_t(x\mid z)}\big\|^2\Big]\]</span></p>
+</div>
+<div>
+<p><strong>But wait:</strong> what sense does it make to regress against the <em>conditional</em> vector field <span class="math inline">\(\cond{u^{\text{target}}_t(x\mid z)}\)</span> if it’s the <em>marginal</em> vector field <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span> we care about?</p>
+</div>
+<div class="fragment">
+<div class="keybox yellow accentkey" style="margin:0;padding:0.45em 0.85em;font-size:0.93em;line-height:1.35;">
+<p>As it turns out, by explicitly regressing against the <strong>tractable, conditional</strong> vector field <span class="math inline">\(\cond{u^{\text{target}}_t(x\mid z)}\)</span>, we are <strong>implicitly regressing against the intractable, marginal</strong> vector field <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span>.</p>
+</div>
+</div>
+<div class="fragment">
+<div class="keybox" style="margin:0;padding:0.45em 0.85em;font-size:0.92em;line-height:1.35;">
+<p><strong>Takeaway:</strong> In real training, this exact averaging happens simultaneously at random <span class="math inline">\((x, t)\)</span> everywhere, learning the full marginal field <span class="math inline">\(\marg{u^{\text{target}}_t}\)</span> without ever computing the posterior integral.</p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:48%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/cfm_implicit_marginal_paths.mp4" style="width:100%;border-radius:8px">
+</video>
+<div class="smaller center muted">
+<p>Different <span class="math inline">\((\epsilon, z)\)</span> pairs pass through the same <span class="math inline">\((x, t)\)</span>: regressing <span class="math inline">\(\net{u^\theta_t(x)}\)</span> (green) onto each conditional target <span class="math inline">\(\cond{z - \epsilon}\)</span> (blue) pulls it onto the marginal field <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span> (magenta).</p>
+</div>
+</div></div>
+</section>
+<section id="marginal-flow-matching-loss-conditional-flow-matching-loss-c" class="slide level2 smaller thm-slide">
+<h2>Marginal flow matching loss = Conditional flow matching loss + C</h2>
+<div class="thm-body">
+<div class="keybox yellow accentkey" style="margin:0 0 0.35em 0;padding:0.42em 0.85em;">
+<p><strong>Theorem.</strong> <span class="math inline">\(\;\mathcal L_{\text{FM}}(\theta) = \mathcal L_{\text{CFM}}(\theta) + C\)</span>, where <span class="math inline">\(C\)</span> is a constant independent of <span class="math inline">\(\theta\)</span>. Hence <span class="math inline">\(\nabla_\theta\mathcal L_{\text{FM}}(\theta) = \nabla_\theta\mathcal L_{\text{CFM}}(\theta)\)</span>.</p>
+</div>
+<p><strong>Punchline:</strong> Minimising <span class="math inline">\(\mathcal L_{\text{CFM}}(\theta)\)</span> with SGD trains the neural network to match the <strong>marginal vector field</strong>: <span class="math inline">\(\;\net{u^{\theta^\ast}_t} = \marg{u^{\text{target}}_t}\)</span>.</p>
+<div class="fragment">
+<p><strong>Proof, Step 1 (Expand both squares):</strong> using <span class="math inline">\(\|a-b\|^2 = \|a\|^2 - 2a^\top b + \|b\|^2\)</span>, <span class="math display">\[
+\begin{aligned}
+\mathcal L_{\text{FM}}(\theta) &amp;= \bbox[3px, #E6F4EA, border:1.5px solid #1B7F4B]{\E_{t,\,x\sim\marg{p_t}}\!\big[\|\net{u^\theta_t(x)}\|^2\big]} - 2\,\bbox[3px, #E8F1FD, border:1.5px solid #1877F2]{\E_{t,\,x\sim\marg{p_t}}\!\big[\net{u^\theta_t(x)}^\top \marg{u^{\text{target}}_t(x)}\big]} + C_1, \\[6pt]
+\mathcal L_{\text{CFM}}(\theta) &amp;= \bbox[3px, #E6F4EA, border:1.5px solid #1B7F4B]{\E_{t,\,z,\,x\sim\cond{p_t(\cdot|z)}}\!\big[\|\net{u^\theta_t(x)}\|^2\big]} - 2\,\bbox[3px, #E8F1FD, border:1.5px solid #1877F2]{\E_{t,\,z,\,x\sim\cond{p_t(\cdot|z)}}\!\big[\net{u^\theta_t(x)}^\top \cond{u^{\text{target}}_t(x\mid z)}\big]} + C_2
+\end{aligned}
+\]</span> where <span class="math inline">\(C_1 = \E\|\marg{u^{\text{target}}_t(x)}\|^2\)</span> and <span class="math inline">\(C_2 = \E\|\cond{u^{\text{target}}_t(x\mid z)}\|^2\)</span> <strong>do not depend on <span class="math inline">\(\theta\)</span></strong>, and the green boxes are <strong>identical</strong> (since <span class="math inline">\(z\sim\pdata,\; x\sim\cond{p_t(\cdot|z)} \iff x\sim\marg{p_t}\)</span>).</p>
+</div>
+<div class="fragment">
+<p><strong>Step 2 (Cross term: <span class="math inline">\(\marg{p_t(x)}\)</span> cancels!):</strong> plug in <span class="math inline">\(\marg{u^{\text{target}}_t(x)} = \int \cond{u^{\text{target}}_t(x\mid z)}\frac{\cond{p_t(x\mid z)}\,\pdata(z)}{\marg{p_t(x)}}\,dz\)</span>: <span class="math display">\[
+\begin{aligned}
+\bbox[3px, #E8F1FD, border:1.5px solid #1877F2]{\E_{x\sim \marg{p_t}}\!\big[\net{u^\theta_t(x)}^\top \marg{u^{\text{target}}_t(x)}\big]}
+&amp;= \int \cancel{\marg{p_t(x)}}\,\net{u^\theta_t(x)}^\top \!\left(\int \cond{u^{\text{target}}_t(x\mid z)}\,\frac{\cond{p_t(x\mid z)}\,\pdata(z)}{\cancel{\marg{p_t(x)}}}\,dz\right) dx \\[4pt]
+&amp;= \iint \net{u^\theta_t(x)}^\top \cond{u^{\text{target}}_t(x\mid z)}\,\underbrace{\cond{p_t(x\mid z)}\,\pdata(z)}_{\text{joint density } p_t(x, z)}\,dx\,dz
+= \bbox[3px, #E8F1FD, border:1.5px solid #1877F2]{\E_{z,\,x\sim \cond{p_t(\cdot|z)}}\!\big[\net{u^\theta_t(x)}^\top \cond{u^{\text{target}}_t(x\mid z)}\big]}
+\end{aligned}
+\]</span></p>
+<div class="muted" style="font-size:0.92em;margin:0.15em 0 0.3em 0;">
+<p>(Integrating against <span class="math inline">\(p_t(x,z) = \cond{p_t(x\mid z)}\,\pdata(z)\)</span> is <span class="math inline">\(\E_{z\sim\pdata,\; x\sim\cond{p_t(\cdot\mid z)}}\)</span> by definition, approximated via minibatch sampling.)</p>
+</div>
+</div>
+<div class="fragment">
+<p><strong>Step 3 (Conclude):</strong> both <span class="math inline">\(\theta\)</span>-dependent terms match identically, so <span class="thm-end-pill"><span class="math inline">\(\;\mathcal L_{\text{FM}}(\theta) = \mathcal L_{\text{CFM}}(\theta) + \underbrace{(C_1 - C_2)}_{C}\;\)</span></span> <span class="math inline">\(\;\blacksquare\)</span></p>
+</div>
+</div>
+</section>
+<section id="cfm-for-gaussian-paths" class="slide level2 smaller">
+<h2>CFM for Gaussian paths</h2>
+<div class="cfm-gauss-body">
+<p>Sample <span class="math inline">\(x_t = \alpha_t z + \beta_t\epsilon\)</span> (<span class="math inline">\(\epsilon \sim \N(0, I)\)</span>) and substitute into <span class="math inline">\(\cond{u^{\text{target}}_t(x_t\mid z)}\)</span>: <span class="math display">\[
+\cond{u^{\text{target}}_t(\alpha_t z + \beta_t\epsilon \mid z)} = \dot\alpha_t z + \dot\beta_t\epsilon
+\;\;\Longrightarrow\;\;
+\mathcal L_{\text{CFM}}(\theta) = \E_{t,\,z,\,\epsilon}\!\Big[\big\|\net{u^\theta_t}(\alpha_t z + \beta_t\epsilon) - (\dot\alpha_t z + \dot\beta_t\epsilon)\big\|^2\Big]
+\]</span></p>
+<div class="fragment">
+<div class="keybox yellow accentkey" style="margin:0.35em 0;padding:0.45em 0.85em;">
+<p><strong>CondOT</strong> (<span class="math inline">\(\alpha_t = t,\; \beta_t = 1 - t\)</span>): the target is just <strong>“data minus noise”</strong> <span class="math display">\[
+\mathcal L_{\text{CFM}}(\theta) = \E_{t,\,z,\,\epsilon}\!\Big[\big\|\net{u^\theta_t}\big(t z + (1-t)\epsilon\big) - (z - \epsilon)\big\|^2\Big]
+\]</span></p>
+</div>
+</div>
+<div class="fragment">
+<p>This single loss trains <strong>Stable Diffusion 3, FLUX, Meta Movie Gen, Proteina, and <span class="math inline">\(\pi_0\)</span></strong>:</p>
+<div class="cfm-showcase">
+<div class="scard">
+<img src="assets/media/image_gen.jpg" alt="Generated image">
+<div class="slab">
+<strong>Images</strong> · FLUX 3 / SD3
+</div>
+</div>
+<div class="scard">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/media/video_gen.mp4">
+</video>
+<div class="slab">
+<strong>Video</strong> · FLUX 3 / Movie Gen
+</div>
+</div>
+<div class="scard">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/media/protein_gen.mp4">
+</video>
+<div class="slab">
+<strong>Proteins</strong> · Proteina
+</div>
+</div>
+<div class="scard">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/media/robot_policy.mp4">
+</video>
+<div class="slab">
+<strong>Robotics</strong> · π₀ / FLUX 3
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="training-and-sampling" class="slide level2 smaller">
+<h2>Training and sampling</h2>
+<div class="alg-grid">
+<div class="alg-card">
+<div class="alg-head">
+<p><strong>Algorithm 1</strong> · Flow Matching Training <em>(CondOT: <span class="math inline">\(\cond{p_t(x\mid z)} = \N(t z, (1-t)^2 I_d)\)</span>)</em></p>
+</div>
+<div class="alg-body">
+<p><strong>Require:</strong> Dataset of samples <span class="math inline">\(z \sim \pdata\)</span>, neural network <span class="math inline">\(\net{u^\theta_t}\)</span></p>
+<ol type="1">
+<li><strong>for</strong> each mini-batch of data <strong>do</strong></li>
+<li> Sample a data example <span class="math inline">\(z \sim \pdata\)</span> from the dataset</li>
+<li> Sample a random time <span class="math inline">\(t \sim \mathcal U[0, 1]\)</span></li>
+<li> Sample noise <span class="math inline">\(\epsilon \sim \N(0, I_d)\)</span></li>
+<li> Set <span class="math inline">\(\;x = t z + (1 - t)\epsilon\)</span> <span class="alg-gen">(general: <span class="math inline">\(x \sim \cond{p_t(\cdot\mid z)}\)</span>)</span></li>
+<li> Compute loss <span class="math inline">\(\;\mathcal L(\theta) = \big\|\net{u^\theta_t(x)} - (z - \epsilon)\big\|^2\)</span> <br>  <span class="alg-gen">(general: <span class="math inline">\(\big\|\net{u^\theta_t(x)} - \cond{u^{\text{target}}_t(x\mid z)}\big\|^2\)</span>)</span></li>
+<li> Update <span class="math inline">\(\theta \leftarrow \operatorname{grad\_update}(\mathcal L(\theta))\)</span></li>
+<li><strong>end for</strong></li>
+</ol>
+</div>
+</div>
+<div class="alg-card fragment">
+<div class="alg-head">
+<p><strong>Algorithm 2</strong> · Sampling from a Flow Model <em>(Euler’s method)</em></p>
+</div>
+<div class="alg-body">
+<p><strong>Require:</strong> Trained vector field <span class="math inline">\(\net{u^\theta_t}\)</span>, number of steps <span class="math inline">\(n\)</span></p>
+<ol type="1">
+<li>Set <span class="math inline">\(t = 0\)</span></li>
+<li>Set step size <span class="math inline">\(h = \frac{1}{n}\)</span></li>
+<li>Draw a sample <span class="math inline">\(X_0 \sim \pinit\)</span></li>
+<li><strong>for</strong> <span class="math inline">\(i = 1, \dots, n\)</span> <strong>do</strong></li>
+<li> <span class="math inline">\(X_{t+h} = X_t + h\,\net{u^\theta_t}(X_t)\)</span></li>
+<li> Update <span class="math inline">\(t \leftarrow t + h\)</span></li>
+<li><strong>end for</strong></li>
+<li><strong>return</strong> <span class="math inline">\(X_1\)</span></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="fragment">
+<div class="keybox yellow accentkey" style="margin:0.55em 0 0 0;padding:0.42em 0.85em;font-size:0.86em;">
+<p><strong>Key contrast:</strong> <strong>Training</strong> is simulation-free regression (no ODE solved); the <strong>ODE</strong> only appears at <strong>sampling</strong> time (and any ODE solver (Euler, midpoint, Heun, RK4) can be swapped in).</p>
+</div>
+</div>
+</section>
+<section id="the-whole-algorithm-in-pytorch" class="slide level2 smaller">
+<h2>The whole algorithm in PyTorch</h2>
+<div class="py-grid">
+<div class="py-card py-train">
+<div class="py-head">
+<p><strong>Training</strong> · CondOT regression <em>(no ODE)</em></p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-label="1"></a><span class="cf">for</span> step <span class="kw">in</span> <span class="bu">range</span>(n_steps):</span>
+<span id="cb1-2"><a href="" aria-label="2"></a>    z   <span class="op">=</span> sample_data(batch)               <span class="co"># z ~ p_data</span></span>
+<span id="cb1-3"><a href="" aria-label="3"></a>    eps <span class="op">=</span> torch.randn_like(z)              <span class="co"># eps ~ N(0, I)</span></span>
+<span id="cb1-4"><a href="" aria-label="4"></a>    t   <span class="op">=</span> torch.rand(<span class="bu">len</span>(z), <span class="dv">1</span>, device<span class="op">=</span>z.device) <span class="co"># t ~ U[0,1]</span></span>
+<span id="cb1-5"><a href="" aria-label="5"></a>    x   <span class="op">=</span> t <span class="op">*</span> z <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> t) <span class="op">*</span> eps            <span class="co"># x ~ p_t(.|z)</span></span>
+<span id="cb1-6"><a href="" aria-label="6"></a>    loss <span class="op">=</span> ((u_theta(x, t) <span class="op">-</span> (z <span class="op">-</span> eps))<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(<span class="op">-</span><span class="dv">1</span>).mean()</span>
+<span id="cb1-7"><a href="" aria-label="7"></a>    opt.zero_grad()<span class="op">;</span> loss.backward()<span class="op">;</span> opt.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="py-card py-sample fragment">
+<div class="py-head">
+<p><strong>Sampling</strong> · Euler ODE solver</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-label="1"></a><span class="at">@torch.no_grad</span>()</span>
+<span id="cb2-2"><a href="" aria-label="2"></a><span class="kw">def</span> sample(n_samples, d, n_steps<span class="op">=</span><span class="dv">50</span>):</span>
+<span id="cb2-3"><a href="" aria-label="3"></a>    x, h <span class="op">=</span> torch.randn(n_samples, d), <span class="fl">1.0</span> <span class="op">/</span> n_steps</span>
+<span id="cb2-4"><a href="" aria-label="4"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n_steps):</span>
+<span id="cb2-5"><a href="" aria-label="5"></a>        t <span class="op">=</span> torch.full((n_samples, <span class="dv">1</span>), i <span class="op">*</span> h)</span>
+<span id="cb2-6"><a href="" aria-label="6"></a>        x <span class="op">=</span> x <span class="op">+</span> h <span class="op">*</span> u_theta(x, t)          <span class="co"># Euler step</span></span>
+<span id="cb2-7"><a href="" aria-label="7"></a>    <span class="cf">return</span> x                               <span class="co"># X_1 ≈ p_data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="py-pillars fragment">
+<div class="py-pill p-blue">
+<p><strong>Simulation-free</strong> No ODE is solved during training: every mini-batch evaluates <code>(x, t)</code> in parallel.</p>
+</div>
+<div class="py-pill p-green">
+<p><strong>Plain regression</strong> Standard MSE supervised learning: predict <code>z - eps</code> from <code>(x, t)</code>.</p>
+</div>
+<div class="py-pill p-yellow">
+<p><strong>Minimal &amp; stable</strong> ~12 lines end-to-end: no adversary (GAN), no ELBO (VAE), no Jacobian (NF).</p>
+</div>
+</div>
+</section>
+<section id="training-in-action" class="slide level2 smaller">
+<h2>Training in action</h2>
+<div class="columns" style="margin-top:0.25em;align-items:center;">
+<div class="column" style="width:44%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/cfm_training.mp4" style="width:100%;max-width:455px;display:block;margin:0 auto;border-radius:8px;">
+</video>
+<div class="smaller center muted">
+<p>Training progress: Euler samples <span class="math inline">\(X_1\)</span> from <span class="math inline">\(0\)</span> to <span class="math inline">\(20{,}000\)</span> SGD steps.</p>
+</div>
+</div><div class="column" style="width:56%;">
+<p><img data-src="assets/figs/learned_vs_true.png" style="width:100%;border-radius:8px;margin-bottom:0.2em;"></p>
+<div class="smaller center muted">
+<p>Top: ground-truth marginal path <span class="math inline">\(\marg{p_t}\)</span>. Bottom: samples <span class="math inline">\(X_t\)</span> of the trained flow model.</p>
+</div>
+<div class="smaller muted" style="margin-top:0.4em;text-align:center;">
+<p>4-layer MLP trained with the 6-line CondOT loop (~1 min on CPU), sampled with 50 Euler steps.</p>
+</div>
+<div class="fragment">
+<div class="keybox yellow accentkey" style="margin:0.5em 0 0 0;padding:0.45em 0.85em;font-size:0.90em;line-height:1.35;">
+<p><strong>Theorem verified:</strong> trained <em>only</em> on conditional targets <span class="math inline">\(z - \epsilon\)</span>, the model matches the <strong>entire marginal path</strong> <span class="math inline">\(\marg{p_t}\)</span> at every <span class="math inline">\(t \in [0, 1]\)</span>, not just at <span class="math inline">\(t = 1\)</span>.</p>
+</div>
+</div>
+</div></div>
+</section>
+<section id="summary-of-part-1" class="slide level2 smaller">
+<h2>Summary of Part 1</h2>
+<div class="columns" style="margin-top:0.3em;align-items:center;">
+<div class="column" style="width:53%;">
+<div class="sum-steps">
+<div class="sum-card s-blue">
+<p><strong>1. Conditional path:</strong> choose <span class="math inline">\(\cond{p_t(\cdot\mid z)}\)</span> from noise to one point <span class="math inline">\(z\)</span>, e.g.&nbsp;<span class="math inline">\(\;x_t = t z + (1-t)\epsilon\)</span>.</p>
+</div>
+<div class="sum-card s-marg">
+<p><strong>2. Marginal path:</strong> average <span class="math inline">\(\cond{p_t(\cdot\mid z)}\)</span> over <span class="math inline">\(z \sim \pdata\)</span> (sample <span class="math inline">\(z \sim \pdata\)</span>, then <span class="math inline">\(x_t \sim \cond{p_t(\cdot\mid z)}\)</span>) to get <span class="math inline">\(\marg{p_t}\)</span> from <span class="math inline">\(\pinit\)</span> to <span class="math inline">\(\pdata\)</span>.</p>
+</div>
+<div class="sum-card s-blue">
+<p><strong>3. Conditional vector field:</strong> known in closed form, e.g.&nbsp;<span class="math inline">\(\;\cond{u^{\text{target}}_t(x_t\mid z)} = z - \epsilon\)</span>.</p>
+</div>
+<div class="sum-card s-marg">
+<p><strong>4. Marginal vector field:</strong> the posterior average <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span> generates <span class="math inline">\(\marg{p_t}\)</span>, warping <span class="math inline">\(\pinit\)</span> into <span class="math inline">\(\pdata\)</span>.</p>
+</div>
+<div class="sum-card s-green">
+<p><strong>5. Train:</strong> regress <span class="math inline">\(\net{u^\theta_t}\)</span> onto the <em>conditional</em> field (<span class="math inline">\(\mathcal L_{\text{CFM}}\)</span>); identical gradients learn <span class="math inline">\(\marg{u^{\text{target}}_t}\)</span>.</p>
+</div>
+<div class="sum-card s-data">
+<p><strong>6. Sample:</strong> draw <span class="math inline">\(X_0 \sim \N(0, I)\)</span> and solve <span class="math inline">\(\;\frac{dX_t}{dt} = \net{u^\theta_t}(X_t)\)</span> with an ODE solver (e.g.&nbsp;Euler).</p>
+</div>
+</div>
+</div><div class="column" style="width:47%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/cfm_recipe.mp4" style="width:100%;border-radius:10px;box-shadow:0 4px 14px rgba(28,40,51,0.10);">
+</video>
+<div class="smaller center muted">
+<p>Full circle: corrupt, regress onto <span class="math inline">\(z - \epsilon\)</span>, and sample via Euler steps.</p>
+</div>
+<div class="keybox sum-next-card">
+<p><strong>Up next (Part 2):</strong> guidance (CFG) · latent spaces &amp; VAEs · DiT &amp; CLIP · Stable Diffusion 3 · perspectives</p>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="part-2-guidance-scaling-up-perspectives" class="title-slide slide level1 sec-divider center">
+<h1>Part 2: Guidance, scaling up &amp; perspectives</h1>
+
+</section>
+<section id="recap-of-part-1" class="slide level2">
+<h2>Recap of Part 1</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="keybox smaller">
+<ol type="1">
+<li><strong>Conditional path</strong> to one data point: <span class="math inline">\(x = tz + (1-t)\epsilon\)</span>, i.e.&nbsp;<span class="math inline">\(\cond{p_t(x|z)} = \N(tz,(1-t)^2I)\)</span>.</li>
+<li><strong>Conditional field</strong> in closed form: <span class="math inline">\(\cond{u_t(x|z)} = \frac{z-x}{1-t}\)</span>.</li>
+<li><strong>Marginal field</strong> = posterior average, <span class="math inline">\(\marg{u_t(x)} = \E[\cond{u_t(x|z)} \mid x]\)</span>. It turns <span class="math inline">\(\pinit\)</span> into <span class="math inline">\(\pdata\)</span>.</li>
+<li><strong>Train</strong> with plain regression: <span class="math inline">\(\E\,\|\net{u^\theta_t}(tz+(1-t)\epsilon) - (z-\epsilon)\|^2\)</span>.</li>
+<li><strong>Sample</strong> with an ODE: <span class="math inline">\(\dot X_t = \net{u^\theta_t}(X_t)\)</span>, <span class="math inline">\(X_0\sim\N(0,I)\)</span>.</li>
+</ol>
+</div>
+</div><div class="column" style="width:45%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/hero_flow.mp4" width="400" style="display:block;margin:auto">
+</video>
+</div></div>
+<div class="small">
+<p><strong>Today:</strong> <strong>guidance</strong> (how text-to-image follows prompts), <strong>scaling up</strong> (latent FM, VAEs, DiT/CLIP, Stable Diffusion 3), and <strong>future perspectives</strong>. <em>(Diffusion, SDEs &amp; score matching are included in the Extra slides at the end.)</em></p>
+</div>
+</section></section>
+<section>
+<section id="controllable-generation-guidance" class="title-slide slide level1 sec-divider center">
+<h1>Controllable generation / Guidance</h1>
+<div class="sec-sub">
+<p>How to enable fine-grained and interpretable control over the generative process</p>
+</div>
+</section>
+<section id="from-unguided-to-guided-generation" class="slide level2">
+<h2>From unguided to guided generation</h2>
+<div class="guide-compare">
+<div class="guide-card g-uncond">
+<div class="guide-card-title">
+<p>So far: unguided generation</p>
+</div>
+<p><span class="math display">\[
+z \sim \dat{\pdata(z)}
+\]</span></p>
+<ul>
+<li>Returns samples from the <strong>unconditional</strong> data distribution.</li>
+<li>Example: an image model simply generates <em>some</em> image, with no control over its content.</li>
+</ul>
+</div>
+<div class="guide-card g-cond fragment">
+<div class="guide-card-title">
+<p>Now: guided (conditional) generation</p>
+</div>
+<p><span class="math display">\[
+z \sim \dat{\pdata(z \mid y)}
+\]</span></p>
+<ul>
+<li>Generates an object <strong>conditioned on extra information</strong> <span class="math inline">\(y\)</span>, guiding the model to produce objects of a chosen kind.</li>
+<li>Example: take a text prompt <span class="math inline">\(y\)</span> and generate an image <span class="math inline">\(z\)</span> that fits <span class="math inline">\(y\)</span>.</li>
+</ul>
+</div>
+</div>
+<div class="guide-goal fragment">
+<div class="guide-goal-head">
+<p>Guided flow model</p>
+</div>
+<div class="guide-goal-grid">
+<div class="guide-goal-lbl">
+<p>Initialization:</p>
+</div>
+<div class="guide-goal-eq">
+<p><span class="math inline">\(X_0 \sim \pinit\)</span></p>
+</div>
+<div class="guide-goal-tri">
+<p>▸</p>
+</div>
+<div class="guide-goal-desc">
+<p>Initialize with a simple distribution (such as a Gaussian <span class="math inline">\(\N(0, I)\)</span>).</p>
+</div>
+<div class="guide-goal-lbl">
+<p>Simulation:</p>
+</div>
+<div class="guide-goal-eq">
+<p><span class="math inline">\(\dfrac{dX_t}{dt} = \net{u^\theta_t(X_t \mid y)}\)</span></p>
+</div>
+<div class="guide-goal-tri">
+<p>▸</p>
+</div>
+<div class="guide-goal-desc">
+<p>Simulate the guided ODE from <span class="math inline">\(t = 0\)</span> to <span class="math inline">\(t = 1\)</span>.</p>
+</div>
+<div class="guide-goal-lbl">
+<p>Goal:</p>
+</div>
+<div class="guide-goal-eq">
+<p><span class="math inline">\(X_1 \sim \dat{\pdata(\cdot \mid y)}\)</span></p>
+</div>
+<div class="guide-goal-tri">
+<p>▸</p>
+</div>
+<div class="guide-goal-desc">
+<p>Goal is for <span class="math inline">\(X_1\)</span> to be distributed like <span class="math inline">\(\dat{\pdata(\cdot \mid y)}\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="vanilla-guidance" class="slide level2">
+<h2>Vanilla guidance</h2>
+<div class="vg-body">
+<div class="vg-qbox">
+<p><strong>Question:</strong> Given an unguided vector field <span class="math inline">\(\net{u^\theta_t(x)}\)</span>, what is the simplest way to construct a guided generative model?</p>
+</div>
+<div class="keybox blue fragment">
+<p><strong>Answer:</strong> Pass the conditioning prompt <span class="math inline">\(y\)</span> directly into the network as <span class="math inline">\(\net{u^\theta_t(x \mid y)}\)</span> during both training and inference, and keep everything else the same.</p>
+</div>
+<div class="vg-loss-compare fragment">
+<div class="vg-loss-row">
+<p><span class="vg-loss-tag">Unguided CFM loss (Part 1):</span> <span class="math display">\[
+\mathcal L_{\text{CFM}}(\theta) = \E_{\bbox[2px,#EEF2F6,border:1.5px solid #9AA5B1]{z\sim\dat{\pdata(z)}},\; t\sim\mathcal U[0,1],\; x\sim\cond{p_t(\cdot\mid z)}}\Big\|\bbox[2px,#EEF2F6,border:1.5px solid #9AA5B1]{\net{u^\theta_t(x)}} - \cond{u^{\text{target}}_t(x\mid z)}\Big\|^2
+\]</span></p>
+</div>
+<div class="vg-loss-row">
+<p><span class="vg-loss-tag">Guided CFM loss:</span> <span class="math display">\[
+\mathcal L^{\text{guided}}_{\text{CFM}}(\theta) = \E_{\bbox[2px,#FDF2C5,border:1.5px solid #E8711A]{(z,y)\sim\dat{\pdata(z,y)}},\; t\sim\mathcal U[0,1],\; x\sim\cond{p_t(\cdot\mid z)}}\Big\|\bbox[2px,#E6F4EA,border:1.5px solid #1B7F4B]{\net{u^\theta_t(x\mid y)}} - \cond{u^{\text{target}}_t(x\mid z)}\Big\|^2
+\]</span></p>
+</div>
+</div>
+<div class="keybox yellow accentkey fragment">
+<p><strong>What changes:</strong></p>
+<ul>
+<li><strong>Joint data sampling:</strong> draw pairs <span class="math inline">\((z, y) \sim \dat{\pdata(z, y)}\)</span> (e.g.&nbsp;images <span class="math inline">\(z\)</span> paired with text prompts <span class="math inline">\(y\)</span>) instead of <span class="math inline">\(z \sim \dat{\pdata(z)}\)</span> alone.</li>
+<li><strong>Conditioned network:</strong> <span class="math inline">\(\net{u^\theta_t(x \mid y)}\)</span> takes <span class="math inline">\(y\)</span> as an extra input.</li>
+</ul>
+<p><strong>What stays the same:</strong> the conditional path <span class="math inline">\(\cond{p_t(\cdot \mid z)}\)</span> and target vector field <span class="math inline">\(\cond{u^{\text{target}}_t(x \mid z)}\)</span> do not depend on <span class="math inline">\(y\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="vanilla-guidance-1" class="slide level2">
+<h2>Vanilla guidance</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="vg-emp-left">
+<div class="vg-emp-eq">
+<p><span class="math display">\[
+\mathcal L^{\text{guided}}_{\text{CFM}}(\theta) = \E_{(z,y)\sim\dat{\pdata(z,y)},\; t,\; x\sim\cond{p_t(\cdot\mid z)}}\Big\|\net{u^\theta_t(x\mid y)} - \cond{u^{\text{target}}_t(x\mid z)}\Big\|^2
+\]</span></p>
+</div>
+<div class="keybox pink fragment">
+<p><strong>In theory vs.&nbsp;in practice:</strong> In theory, <span class="math inline">\(\mathcal L^{\text{guided}}_{\text{CFM}}\)</span> yields faithful samples from <span class="math inline">\(\dat{\pdata(\cdot \mid y)}\)</span>. Empirically, generated images often fail to fit the prompt <span class="math inline">\(y\)</span> closely enough (left grids).</p>
+</div>
+<div class="vg-step fragment">
+<p><strong>Why does this happen?</strong></p>
+<ul>
+<li><strong>Imperfect data:</strong> web-scale <span class="math inline">\((z, y)\)</span> pairs contain noisy or mismatched labels, and <span class="math inline">\(\dat{\pdata(\cdot \mid y)}\)</span> includes cluttered, ambiguous examples.</li>
+<li><strong>MSE hedging:</strong> squared-error training averages under uncertainty, so the network hedges toward generic features instead of committing strongly to <span class="math inline">\(y\)</span>.</li>
+</ul>
+</div>
+<div class="keybox yellow accentkey fragment">
+<p><strong>How to fix it:</strong> artificially <strong>reinforce</strong> the condition <span class="math inline">\(y\)</span> at sampling time.</p>
+<p>Main technique: <strong>Classifier-Free Guidance (CFG)</strong>, widely used in modern flow and diffusion models.</p>
+</div>
+</div>
+</div><div class="column" style="width:48%;">
+<div class="cfg-fig-wrap">
+<div class="cfg-fig-labels">
+<div class="cfg-lbl-van">
+<p>Vanilla guidance</p>
+</div>
+<div class="cfg-lbl-cfg">
+<p>Classifier-free guidance (CFG)</p>
+</div>
+</div>
+<p><img src="assets/figs/cfg.png" alt="Vanilla guidance vs classifier-free guidance samples from Ho &amp; Salimans 2022"></p>
+<div class="cfg-fig-cap">
+<p>Ho &amp; Salimans (2022) · ImageNet 128×128 (Siamese cat, Corgi, Volcano)</p>
+</div>
+</div>
+</div></div>
+</section>
+<section id="classifier-guidance-derivation" class="slide level2">
+<h2>Classifier guidance: derivation</h2>
+<div class="cg-body">
+<div class="cg-step">
+<p><strong>1. From the Gaussian flow matching vector field (Part 1) to the score:</strong></p>
+<p><span class="math display">\[
+\cond{u^{\text{target}}_t(x_t\mid z)} = \dot\alpha_t z + \dot\beta_t \epsilon \;\overset{\text{CondOT}}{=}\; z - \epsilon
+\;\;\leadsto\;\;
+\marg{u^{\text{target}}_t(x \mid y)} = a_t\,\marg{\nabla \log p_t(x \mid y)} + b_t\,x
+\]</span></p>
+<p>For Gaussian paths, the guided marginal vector field can be rewritten using the <strong>score</strong> <span class="math inline">\(\marg{\nabla \log p_t(x \mid y)}\)</span> (gradient of log-density w.r.t. <span class="math inline">\(x\)</span>), with scalars <span class="math inline">\(a_t, b_t\)</span> depending only on <span class="math inline">\(t\)</span>.</p>
+</div>
+<div class="cg-step fragment">
+<p><strong>2. Apply Bayes’ rule</strong> to the conditional density <span class="math inline">\(p_t(x \mid y)\)</span>: <span class="math display">\[
+p_t(x \mid y) = \frac{p_t(x)\,p_t(y \mid x)}{p_t(y)}
+\;\;\Longrightarrow\;\;
+\nabla \log p_t(x \mid y) = \nabla \log \frac{p_t(x)\,p_t(y \mid x)}{p_t(y)} = \nabla \log p_t(x) + \nabla \log p_t(y \mid x)
+\]</span> Since <span class="math inline">\(\nabla\)</span> is with respect to <span class="math inline">\(x\)</span>, the term <span class="math inline">\(\nabla \log p_t(y) = 0\)</span> vanishes.</p>
+</div>
+<div class="keybox yellow accentkey fragment">
+<p><strong>3. Plug back into <span class="math inline">\(\marg{u^{\text{target}}_t(x \mid y)}\)</span>:</strong> <span class="math display">\[
+\marg{u^{\text{target}}_t(x \mid y)} = \underbrace{b_t\,x + a_t\,\nabla \log p_t(x)}_{\marg{u^{\text{target}}_t(x)}} + a_t\,\nabla \log p_t(y \mid x) = \marg{u^{\text{target}}_t(x)} + a_t\,\underbrace{\nabla \log p_t(y \mid x)}_{\text{likelihood gradient for } y}
+\]</span> The guided vector field splits cleanly into the <strong>unguided vector field</strong> plus a likelihood gradient pushing <span class="math inline">\(x\)</span> toward prompt <span class="math inline">\(y\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="classifier-guidance-scaling-limitations" class="slide level2">
+<h2>Classifier guidance: scaling &amp; limitations</h2>
+<div class="cg-body">
+<div class="keybox blue">
+<p><strong>Scaling up the prompt contribution (classifier guidance):</strong></p>
+<p>Because vanilla guidance fits <span class="math inline">\(y\)</span> too weakly, amplify the <span class="math inline">\(\nabla_{X_t} \log p_\phi(y \mid X_t, t)\)</span> term with a <strong>guidance scale</strong> <span class="math inline">\(\marg{w} &gt; 1\)</span>: <span class="math display">\[
+\tilde{u}_t(X_t \mid y) = \underbrace{\net{u^\theta_t(X_t)}}_{\text{Make it look real}} + \underbrace{\marg{w}\,a_t\,\nabla_{X_t} \log p_\phi(y \mid X_t, t)}_{\text{Nudge it toward class } y}
+\]</span></p>
+</div>
+<div class="cg-step fragment">
+<p><strong>How do we learn <span class="math inline">\(\log p_\phi(y \mid X_t, t)\)</span>?</strong></p>
+<p><span class="math inline">\(p_\phi(y \mid X_t, t)\)</span> approximates <span class="math inline">\(p_t(y \mid X_t)\)</span>, the likelihood of label <span class="math inline">\(y\)</span> given <strong>noised</strong> data <span class="math inline">\(X_t\)</span> at time <span class="math inline">\(t\)</span>: a <strong>classifier on noisy inputs</strong> learned via supervised learning.</p>
+<p>Its gradient <span class="math inline">\(\nabla_{X_t} \log p_\phi(y \mid X_t, t)\)</span> nudges <span class="math inline">\(X_t\)</span> to make the classifier more confident in <span class="math inline">\(y\)</span> (note: for <span class="math inline">\(w \neq 1\)</span>, this is a heuristic that samples a sharper distribution rather than <span class="math inline">\(\dat{\pdata(\cdot \mid y)}\)</span> exactly).</p>
+</div>
+<div class="keybox pink fragment">
+<p><strong>Limitations of classifier guidance:</strong></p>
+<ul>
+<li><strong>Two networks instead of one:</strong> we must train a separate noisy-data classifier alongside the flow/diffusion model (standard classifiers on clean images fail on noisy <span class="math inline">\(x\)</span>).</li>
+<li><strong>High-dimensional conditioning <span class="math inline">\(y\)</span>:</strong> when <span class="math inline">\(y\)</span> is a text prompt rather than a discrete class, learning <span class="math inline">\(p_t(y \mid x)\)</span> and computing <span class="math inline">\(\nabla_x \log p_t(y \mid x)\)</span> is very difficult.</li>
+</ul>
+</div>
+<div class="keybox yellow accentkey fragment">
+<p><strong>Next:</strong> avoid training any classifier by applying Bayes’ rule once more → <strong>Classifier-Free Guidance (CFG)</strong>.</p>
+</div>
+</div>
+</section>
+<section id="classifier-free-guidance-cfg" class="slide level2">
+<h2>Classifier-free guidance (CFG)</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="cfg-left">
+<div class="cg-step">
+<p><strong>Same effect as classifier guidance, with no separate classifier:</strong></p>
+<p>Apply Bayes’ rule again, <span class="math inline">\(\nabla \log p_t(x \mid y) = \nabla \log p_t(x) + \nabla \log p_t(y \mid x)\)</span>, to eliminate the classifier gradient: <span class="math display">\[
+\nabla \log p_t(y \mid x) = \nabla \log p_t(x \mid y) - \nabla \log p_t(x)
+\]</span></p>
+</div>
+<div class="cg-step fragment">
+<p><strong>Plug into classifier guidance</strong> <span class="math inline">\(\tilde u_t(x \mid y) = \marg{u^{\text{target}}_t(x)} + \marg{w}\,a_t\,\nabla \log p_t(y \mid x)\)</span>: <span class="math display">\[
+\begin{aligned}
+\tilde u_t(x \mid y) &amp;= \marg{u^{\text{target}}_t(x)} + \marg{w}\,a_t\big(\nabla \log p_t(x \mid y) - \nabla \log p_t(x)\big) \\
+&amp;= \marg{u^{\text{target}}_t(x)} + \marg{w}\Big(\cond{u^{\text{target}}_t(x \mid y)} - \marg{u^{\text{target}}_t(x)}\Big)
+\end{aligned}
+\]</span> <em>(add and subtract <span class="math inline">\(b_t x\)</span> to form <span class="math inline">\(\cond{u^{\text{target}}_t(x \mid y)}\)</span> and <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span> via <span class="math inline">\(a_t \nabla \log p_t + b_t x\)</span>)</em></p>
+</div>
+<div class="keybox yellow accentkey fragment">
+<p><strong>Classifier-Free Guidance (CFG)</strong> (writing <span class="math inline">\(\varnothing\)</span> for no prompt): <span class="math display">\[
+\tilde u_t(x \mid y) = (1 - \marg{w})\,u_t(x \mid \varnothing) + \marg{w}\,u_t(x \mid y)
+\]</span> Extrapolate <strong>from</strong> the unguided field <strong>towards and past</strong> the prompt-conditioned field.</p>
+</div>
+<div class="cfg-bullets fragment">
+<ul>
+<li><span class="math inline">\(w = 0\)</span>: unguided; <span class="math inline">\(w = 1\)</span>: vanilla conditional; <span class="math inline">\(w &gt; 1\)</span>: <strong>guided</strong> (typically <span class="math inline">\(w \approx 3\)</span>–<span class="math inline">\(7\)</span>).</li>
+<li>Works directly for <strong>any</strong> probability path, not only Gaussian ones (Ho &amp; Salimans 2022).</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<div class="cfg-anim-col fragment">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/cfg_vector_intuition.mp4">
+</video>
+<div class="cfg-anim-cap">
+<p>Extrapolating along <span class="math inline">\(\Delta = u_t(x \mid y) - u_t(x \mid \varnothing)\)</span> steers the flow away from other classes and toward prompt <span class="math inline">\(y\)</span>.</p>
+</div>
+</div>
+</div></div>
+</section>
+<section id="cfg-training-objective-procedure" class="slide level2 smaller">
+<h2>CFG training: objective &amp; procedure</h2>
+<div class="cfg-train-wrap">
+<div class="keybox yellow accentkey cfg-obj-box">
+<p><strong>CFG Conditional Flow Matching objective:</strong> <span class="math display">\[
+\mathcal L^{\text{CFG}}_{\text{CFM}}(\theta) = \E_{\square}\Big\|\net{u^\theta_t(x \mid y)} - \cond{u^{\text{target}}_t(x \mid z)}\Big\|^2
+\]</span> where <span class="math inline">\(\square:\; (z, y) \sim \dat{\pdata(z, y)},\;\; t \sim \mathcal U[0, 1],\;\; x \sim \cond{p_t(\cdot \mid z)},\;\; \bbox[2px,#FFFFFF,border:1.5px solid #E8711A]{\text{replace } y \leftarrow \varnothing \text{ with prob. } \eta}\)</span></p>
+<p>One network <span class="math inline">\(\net{u^\theta_t(x \mid y)}\)</span> learns <strong>both</strong> the unguided field <span class="math inline">\(\net{u^\theta_t(x \mid \varnothing)}\)</span> and the conditional field <span class="math inline">\(\net{u^\theta_t(x \mid y)}\)</span> at once.</p>
+</div>
+<div class="alg-card cfg-alg fragment">
+<div class="alg-head">
+<p><strong>Algorithm</strong> · Classifier-free guidance training <em>(Gaussian path <span class="math inline">\(\cond{p_t(x \mid z)} = \N(\alpha_t z, \beta_t^2 I_d)\)</span>)</em></p>
+</div>
+<div class="alg-body">
+<p><strong>Require:</strong> Paired dataset <span class="math inline">\((z, y) \sim \dat{\pdata}\)</span>, neural network <span class="math inline">\(\net{u^\theta_t}\)</span>, drop probability <span class="math inline">\(\eta\)</span> <em>(e.g.&nbsp;<span class="math inline">\(0.1\)</span>)</em></p>
+<ol type="1">
+<li><strong>for</strong> each mini-batch of data <strong>do</strong></li>
+<li> Sample a data example <span class="math inline">\((z, y) \sim \dat{\pdata}\)</span> from the dataset.</li>
+<li> Sample a random time <span class="math inline">\(t \sim \mathcal U[0, 1]\)</span>.</li>
+<li> Sample noise <span class="math inline">\(\epsilon \sim \N(0, I_d)\)</span>.</li>
+<li> Set <span class="math inline">\(x = \alpha_t z + \beta_t \epsilon\)</span> &nbsp;<span class="alg-gen">(CondOT: <span class="math inline">\(x = t z + (1 - t)\epsilon\)</span>)</span></li>
+<li> <strong>With probability <span class="math inline">\(\eta\)</span> drop label:</strong> <span class="math inline">\(\bbox[2px,#FDF2C5,border:1.5px solid #E8711A]{y \leftarrow \varnothing}\)</span></li>
+<li> Compute loss <span class="math inline">\(\;\mathcal L(\theta) = \big\|\net{u^\theta_t(x \mid y)} - (\dot\alpha_t z + \dot\beta_t \epsilon)\big\|^2\)</span> &nbsp;<span class="alg-gen">(CondOT: <span class="math inline">\(\big\|\net{u^\theta_t(x \mid y)} - (z - \epsilon)\big\|^2\)</span>)</span></li>
+<li> Update the model parameters <span class="math inline">\(\theta\)</span> via gradient descent on <span class="math inline">\(\mathcal L(\theta)\)</span>.</li>
+<li><strong>end for</strong></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="cfg-sampling-procedure" class="slide level2 smaller">
+<h2>CFG sampling: procedure</h2>
+<div class="cfg-train-wrap">
+<div class="keybox yellow accentkey cfg-obj-box">
+<p><strong>CFG guided ODE</strong> (with trained network <span class="math inline">\(\net{u^\theta_t}\)</span> and guidance scale <span class="math inline">\(\marg{w} \ge 1\)</span>): <span class="math display">\[
+X_0 \sim \pinit \;\;\longrightarrow\;\; \frac{dX_t}{dt} = (1 - \marg{w})\,\net{u^\theta_t(X_t \mid \varnothing)} + \marg{w}\,\net{u^\theta_t(X_t \mid y)} \;\;\longrightarrow\;\; X_1 \sim \dat{\pdata(\cdot \mid y)}
+\]</span></p>
+</div>
+<div class="alg-card cfg-alg fragment">
+<div class="alg-head">
+<p><strong>Algorithm</strong> · Classifier-free guidance sampling <em>(Euler’s method)</em></p>
+</div>
+<div class="alg-body">
+<p><strong>Require:</strong> Trained network <span class="math inline">\(\net{u^\theta_t}\)</span>, prompt <span class="math inline">\(y\)</span>, guidance scale <span class="math inline">\(\marg{w} \ge 1\)</span>, number of steps <span class="math inline">\(n\)</span></p>
+<ol type="1">
+<li>Set <span class="math inline">\(t = 0\)</span>, step size <span class="math inline">\(h = \frac{1}{n}\)</span>, and draw <span class="math inline">\(X_0 \sim \pinit\)</span> &nbsp;<span class="alg-gen">(e.g.&nbsp;<span class="math inline">\(\N(0, I_d)\)</span>)</span>.</li>
+<li><strong>for</strong> <span class="math inline">\(i = 1, \dots, n\)</span> <strong>do</strong></li>
+<li> Evaluate unguided velocity <span class="math inline">\(\;u_{\text{uncond}} = \net{u^\theta_t(X_t \mid \varnothing)}\)</span>.</li>
+<li> Evaluate conditional velocity <span class="math inline">\(\;u_{\text{cond}} = \net{u^\theta_t(X_t \mid y)}\)</span>.</li>
+<li> Combine with CFG: <span class="math inline">\(\;\bbox[2px,#FDF2C5,border:1.5px solid #E8711A]{\tilde u_t = (1 - \marg{w})\,u_{\text{uncond}} + \marg{w}\,u_{\text{cond}}}\)</span>.</li>
+<li> Euler step <span class="math inline">\(\;X_{t+h} = X_t + h\,\tilde u_t\)</span> and update <span class="math inline">\(t \leftarrow t + h\)</span>.</li>
+<li><strong>end for</strong></li>
+<li><strong>return</strong> <span class="math inline">\(X_1\)</span></li>
+</ol>
+</div>
+</div>
+<div class="keybox blue cfg-obj-box fragment">
+<p><strong>Practical note:</strong> Each step evaluates <span class="math inline">\(\net{u^\theta_t}\)</span> <strong>twice</strong> (with <span class="math inline">\(\varnothing\)</span> and with <span class="math inline">\(y\)</span>), typically batched together in one GPU forward pass. Any ODE solver (Euler, midpoint, Heun, RK4) can replace step 6.</p>
+</div>
+</div>
+</section>
+<section id="cfg-training-sampling-in-pytorch" class="slide level2 smaller">
+<h2>CFG training &amp; sampling in PyTorch</h2>
+<div class="py-grid">
+<div class="py-card py-train">
+<div class="py-head">
+<p><strong>Training</strong> · CondOT + label dropout</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="cf">for</span> step <span class="kw">in</span> <span class="bu">range</span>(n_steps):</span>
+<span id="cb3-2"><a href="" aria-label="2"></a>    z, y <span class="op">=</span> sample_data(batch)         <span class="co"># (z, y) ~ p_data</span></span>
+<span id="cb3-3"><a href="" aria-label="3"></a>    eps  <span class="op">=</span> torch.randn_like(z)        <span class="co"># eps ~ N(0, I)</span></span>
+<span id="cb3-4"><a href="" aria-label="4"></a>    t    <span class="op">=</span> torch.rand(<span class="bu">len</span>(z), <span class="dv">1</span>, device<span class="op">=</span>z.device)</span>
+<span id="cb3-5"><a href="" aria-label="5"></a>    x    <span class="op">=</span> t <span class="op">*</span> z <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> t) <span class="op">*</span> eps      <span class="co"># x ~ p_t(.|z)</span></span>
+<span id="cb3-6"><a href="" aria-label="6"></a>    drop <span class="op">=</span> torch.rand(<span class="bu">len</span>(z), device<span class="op">=</span>z.device) <span class="op">&lt;</span> eta</span>
+<span id="cb3-7"><a href="" aria-label="7"></a>    y    <span class="op">=</span> torch.where(drop, NULL, y) <span class="co"># y &lt;- ∅ (prob eta)</span></span>
+<span id="cb3-8"><a href="" aria-label="8"></a>    pred <span class="op">=</span> u_theta(x, t, y)</span>
+<span id="cb3-9"><a href="" aria-label="9"></a>    loss <span class="op">=</span> ((pred <span class="op">-</span> (z <span class="op">-</span> eps))<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(<span class="op">-</span><span class="dv">1</span>).mean()</span>
+<span id="cb3-10"><a href="" aria-label="10"></a>    opt.zero_grad()<span class="op">;</span> loss.backward()<span class="op">;</span> opt.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="py-card py-sample fragment" data-fragment-index="2">
+<div class="py-head">
+<p><strong>Sampling</strong> · CFG Euler ODE</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a><span class="at">@torch.no_grad</span>()</span>
+<span id="cb4-2"><a href="" aria-label="2"></a><span class="kw">def</span> sample_cfg(y, d, w<span class="op">=</span><span class="fl">4.0</span>, n_steps<span class="op">=</span><span class="dv">50</span>):</span>
+<span id="cb4-3"><a href="" aria-label="3"></a>    dev, h <span class="op">=</span> y.device, <span class="fl">1.0</span> <span class="op">/</span> n_steps</span>
+<span id="cb4-4"><a href="" aria-label="4"></a>    x <span class="op">=</span> torch.randn(<span class="bu">len</span>(y), d, device<span class="op">=</span>dev)</span>
+<span id="cb4-5"><a href="" aria-label="5"></a>    null <span class="op">=</span> torch.full_like(y, NULL)</span>
+<span id="cb4-6"><a href="" aria-label="6"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n_steps):</span>
+<span id="cb4-7"><a href="" aria-label="7"></a>        t <span class="op">=</span> torch.full((<span class="bu">len</span>(y), <span class="dv">1</span>), i <span class="op">*</span> h, device<span class="op">=</span>dev)</span>
+<span id="cb4-8"><a href="" aria-label="8"></a>        u_u <span class="op">=</span> u_theta(x, t, null)     <span class="co"># unguided (∅)</span></span>
+<span id="cb4-9"><a href="" aria-label="9"></a>        u_c <span class="op">=</span> u_theta(x, t, y)        <span class="co"># conditional (y)</span></span>
+<span id="cb4-10"><a href="" aria-label="10"></a>        u <span class="op">=</span> (<span class="dv">1</span> <span class="op">-</span> w) <span class="op">*</span> u_u <span class="op">+</span> w <span class="op">*</span> u_c   <span class="co"># CFG velocity</span></span>
+<span id="cb4-11"><a href="" aria-label="11"></a>        x <span class="op">=</span> x <span class="op">+</span> h <span class="op">*</span> u                 <span class="co"># Euler step</span></span>
+<span id="cb4-12"><a href="" aria-label="12"></a>    <span class="cf">return</span> x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="py-pillars">
+<div class="py-pill p-blue fragment" data-fragment-index="1">
+<p><strong>Label dropout (<span class="math inline">\(\eta \approx 0.1\)</span>)</strong></p>
+<p>With prob. <span class="math inline">\(\eta\)</span>, <code>y &lt;- NULL</code> teaches <span class="math inline">\(\net{u^\theta_t(x \mid \varnothing)}\)</span>; otherwise <span class="math inline">\(\net{u^\theta_t(x \mid y)}\)</span>.</p>
+</div>
+<div class="py-pill p-green fragment" data-fragment-index="3">
+<p><strong>Two passes per step</strong></p>
+<p>Evaluates <code>null</code> and <code>y</code> at each step (typically batched into one GPU call).</p>
+</div>
+<div class="py-pill p-yellow fragment" data-fragment-index="3">
+<p><strong>Just 2 extra lines</strong></p>
+<p>Same CondOT CFM loop as Part 1, plus random label dropout during training.</p>
+</div>
+</div>
+</section>
+<section id="cfg-with-a-trained-model" class="slide level2">
+<h2>CFG with a trained model</h2>
+
+<img data-src="assets/figs/cfg_2d.png" style="width:100.0%" class="r-stretch"><div class="columns">
+<div class="column" style="width:40%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/cfg_sweep.mp4" height="300" style="display:block;margin:auto">
+</video>
+</div><div class="column" style="width:60%;">
+<div class="keybox yellow accentkey cfg-trained-eq">
+<p><span class="math display">\[
+\tilde u^\theta_t(x \mid y) = (1 - \marg{w})\,\net{u^\theta_t(x \mid \varnothing)} + \marg{w}\,\net{u^\theta_t(x \mid y)}
+\]</span></p>
+</div>
+<div class="small">
+<ul>
+<li>One network, labels dropped <span class="math inline">\(10\%\)</span> of the time (<span class="math inline">\(\eta = 0.1\)</span>)</li>
+<li><span class="math inline">\(w=0\)</span> ignores the label; <span class="math inline">\(w=1\)</span> follows it, with overlap between classes</li>
+<li>Larger <span class="math inline">\(w\)</span>: classes separate and shrink, <strong>fidelity ↑ diversity ↓</strong></li>
+</ul>
+</div>
+</div></div>
+</section>
+<section id="explore-classifier-free-guidance" class="slide level2">
+<h2>Explore: classifier-free guidance</h2>
+<div class="fm-widget" data-widget="cfg">
+
+</div>
+</section>
+<section id="cfg-on-images-88-digits" class="slide level2 nostretch">
+<h2>CFG on images: 8×8 digits</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="assets/figs/digits_cfg.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+<div class="small center">
+<p>Flow matching on <code>sklearn</code> 8×8 digits (64-dim); row <span class="math inline">\(k\)</span> is conditioned on digit <span class="math inline">\(k\)</span>. Guidance makes each row clearly its digit.</p>
+</div>
+</section></section>
+<section>
+<section id="training-large-scale-flow-diffusion-models" class="title-slide slide level1 sec-divider center">
+<h1>Training large-scale flow &amp; diffusion models</h1>
+<div class="sec-sub">
+<p>How modern systems scale from toy data to megapixel images and video</p>
+</div>
+</section>
+<section id="latent-flow-diffusion-models" class="slide level2 smaller">
+<h2>Latent Flow &amp; Diffusion Models</h2>
+<div class="ldm-slabs">
+<div class="ldm-slab s-vae">
+<div class="ldm-slab-head">
+<ol type="1">
+<li>Train a VAE (Encoder + Decoder) to compress images into a compact latent space</li>
+</ol>
+</div>
+<div class="ldm-row">
+<div class="ldm-img-node">
+<p><img src="assets/figs/ldm_bear.png" alt="Bear image"></p>
+<div class="ldm-img-cap">
+<p>Image</p>
+<p><span class="math inline">\(H \times W \times 3\)</span></p>
+</div>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-box b-vae">
+<p>VAE Encoder <span class="math inline">\(E\)</span></p>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-img-node lat">
+<p><img src="assets/figs/ldm_latent.png" alt="Compressed latent"></p>
+<div class="ldm-img-cap">
+<p>Latent <span class="math inline">\(z_\ell\)</span></p>
+<p><span class="math inline">\(\frac{H}{D} \times \frac{W}{D} \times C\)</span></p>
+</div>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-box b-vae">
+<p>VAE Decoder <span class="math inline">\(D\)</span></p>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-img-node">
+<p><img src="assets/figs/ldm_bear.png" alt="Reconstructed bear image"></p>
+<div class="ldm-img-cap">
+<p>Reconstructed</p>
+<p><span class="math inline">\(H \times W \times 3\)</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="ldm-slab s-fm fragment">
+<div class="ldm-slab-head">
+<ol start="2" type="1">
+<li>Freeze the VAE encoder and train a Flow Matching model in latent space</li>
+</ol>
+</div>
+<div class="ldm-row">
+<div class="ldm-img-node">
+<p><img src="assets/figs/ldm_bear.png" alt="Training bear image"></p>
+<div class="ldm-img-cap">
+<p>Image</p>
+</div>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-box b-frozen">
+<p>Frozen <span class="math inline">\(E\)</span></p>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-img-node lat">
+<p><img src="assets/figs/ldm_latent.png" alt="Latent z_l"></p>
+<div class="ldm-img-cap">
+<p>Latent <span class="math inline">\(z_\ell\)</span></p>
+</div>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-box">
+<p>Add noise</p>
+<p><span class="math inline">\(x_t = t\,z_\ell + (1 - t)\,\epsilon\)</span></p>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-img-node lat">
+<p><img src="assets/figs/ldm_noisy_latent.png" alt="Noisy latent x_t"></p>
+<div class="ldm-img-cap">
+<p>Noisy <span class="math inline">\(x_t\)</span></p>
+</div>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-box b-fm">
+<p>FM model</p>
+<p><span class="math inline">\(\net{u^\theta_t(x_t \mid y)}\)</span></p>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-box b-loss">
+<p>Regress onto</p>
+<p><span class="math inline">\(\cond{z_\ell - \epsilon}\)</span></p>
+</div>
+</div>
+</div>
+<div class="ldm-slab s-gen fragment">
+<div class="ldm-slab-head">
+<ol start="3" type="1">
+<li>Sample in latent space, then decode back to pixels</li>
+</ol>
+</div>
+<div class="ldm-row">
+<div class="ldm-img-node lat">
+<p><img src="assets/figs/ldm_noise.png" alt="Random latent noise"></p>
+<div class="ldm-img-cap">
+<p>Random latent</p>
+<p><span class="math inline">\(X_0 \sim \N(0, I)\)</span></p>
+</div>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-box b-fm">
+<p>Follow learned</p>
+<p>vector field <span class="math inline">\(\net{u^\theta_t}\)</span></p>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-img-node lat">
+<p><img src="assets/figs/ldm_latent.png" alt="Clean generated latent"></p>
+<div class="ldm-img-cap">
+<p>Clean latent</p>
+<p><span class="math inline">\(X_1 \sim p_{\text{latent}}\)</span></p>
+</div>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-box b-frozen">
+<p>Frozen <span class="math inline">\(D\)</span></p>
+</div>
+<div class="ldm-arr">
+<p>→</p>
+</div>
+<div class="ldm-img-node">
+<p><img src="assets/figs/ldm_bear.png" alt="Generated bear image"></p>
+<div class="ldm-img-cap">
+<p>Generated image</p>
+<p><span class="math inline">\(H \times W \times 3\)</span> (<span class="math inline">\(\dat{\pdata}\)</span>)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="ldm-scale-note">
+<p>Why compress? Example (SD3 / FLUX): <span class="math inline">\(1024 \times 1024 \times 3 \approx 3.1\text{M}\)</span> pixels <span class="math inline">\(\xrightarrow{D=8,\;C=16}\)</span> <span class="math inline">\(128 \times 128 \times 16 \approx 262\text{k}\)</span> (<strong>12× smaller</strong>; SD 1.5 with <span class="math inline">\(C=4\)</span> is <strong>48× smaller</strong>).</p>
+</div>
+</section>
+<section id="wait-you-guys-are-getting-vaes" class="slide level2">
+<h2>Wait, you guys are getting VAEs?</h2>
+<div class="columns ldm-vae-cols">
+<div class="column" style="width:40%;">
+<div class="ldm-vae-left">
+<p><img src="assets/figs/surprised.png" alt="Wait, you guys are getting VAEs?"></p>
+<div class="vg-qbox">
+<p><strong>Recall from Part 1:</strong> Standalone VAEs produce <strong>blurry</strong> images (pixel MSE + strong KL penalty forcing <span class="math inline">\(z_\ell \approx \N(0, I)\)</span>). <em>So why doesn’t an LDM’s VAE blur images?</em></p>
+</div>
+</div>
+</div><div class="column" style="width:60%;">
+<div class="ldm-vae-right">
+<div class="ldm-vae-card c-blue fragment">
+<p><strong>1. Sharp reconstruction objective (not plain MSE)</strong></p>
+<p><span class="math display">\[
+\mathcal L_{\text{VAE}} = \mathcal L_{\text{recon}} + \lambda_{\text{perc}}\,\mathcal L_{\text{perceptual}} + \lambda_{\text{adv}}\,\mathcal L_{\text{adversarial}} + \lambda_{\text{KL}}\,\mathcal L_{\text{KL}}
+\]</span></p>
+<ul>
+<li><strong>Reconstruction (<span class="math inline">\(\mathcal L_{\text{recon}}\)</span>):</strong> preserves global layout and color (<span class="math inline">\(L_1\)</span> / <span class="math inline">\(L_2\)</span>).</li>
+<li><strong>Perceptual (LPIPS) + Adversarial (PatchGAN):</strong> enforce crisp edges and fine textures instead of blurry pixel averages.</li>
+</ul>
+</div>
+<div class="ldm-vae-card c-green fragment">
+<p><strong>2. Only a tiny KL penalty (<span class="math inline">\(\lambda_{\text{KL}} \ll 1\)</span>)</strong></p>
+<ul>
+<li>Standalone VAEs need a <strong>strong</strong> KL penalty so <span class="math inline">\(p(z_\ell) \approx \N(0, I)\)</span> can be sampled directly, sacrificing sharpness.</li>
+<li>Here, the <strong>Flow / Diffusion model</strong> learns the complex <span class="math inline">\(p_{\text{latent}}\)</span>, so the VAE only needs a <strong>tiny KL term</strong> (<span class="math inline">\(\lambda_{\text{KL}} \sim 10^{-6}\)</span>) to keep latents smooth.</li>
+</ul>
+</div>
+</div>
+</div></div>
+<div class="keybox yellow accentkey ldm-vae-takeaway fragment">
+<p><strong>Division of labor:</strong> The <strong>VAE</strong> handles sharp perceptual compression (pixels <span class="math inline">\(\leftrightarrow\)</span> latents); the <strong>Flow / Diffusion model</strong> handles generative modeling in that compact latent space.</p>
+</div>
+</section>
+<section id="flow-diffusion-architectures-dit-clip" class="slide level2 smaller">
+<h2>Flow &amp; Diffusion Architectures: DiT &amp; CLIP</h2>
+<div class="columns dit-cols">
+<div class="column" style="width:50%;">
+<div class="dit-left">
+<div class="vg-qbox">
+<p><strong>Inside <span class="math inline">\(\net{u^\theta_t(x \mid y)}\)</span>:</strong> In 2D our network was a 4-layer MLP. At scale, it maps a noisy latent <span class="math inline">\(x_t\)</span> plus <span class="math inline">\((t, y)\)</span> to a velocity of the <strong>same shape</strong>.</p>
+</div>
+<div class="dit-card c-blue fragment" data-fragment-index="1">
+<p><strong>From U-Nets to Diffusion Transformers (DiT):</strong></p>
+<ul>
+<li>Early models (DDPM, SD 1.5 / XL) used convolutional <strong>U-Nets</strong>.</li>
+<li>Frontier models (SD3, FLUX, Sora, Veo) use <strong>DiT</strong>: <code>Patchify</code> the noisy latent into tokens, run <span class="math inline">\(N\)</span> Transformer blocks, and reshape back.</li>
+</ul>
+</div>
+<div class="dit-card c-green fragment" data-fragment-index="2">
+<p><strong>Conditioning on <span class="math inline">\(t\)</span> &amp; text prompts <span class="math inline">\(y\)</span> (CLIP + adaLN-Zero):</strong></p>
+<ul>
+<li><strong>Text embedding (CLIP):</strong> a frozen text encoder (contrastively aligned with images) turns prompt <span class="math inline">\(y\)</span> into vector embeddings.</li>
+<li><strong>Injection (adaLN-Zero):</strong> <span class="math inline">\((t, y)\)</span> embeddings predict scale/shift <span class="math inline">\((\gamma, \beta, \alpha)\)</span> in every DiT block (plus cross-/MMDiT attention for rich text).</li>
+</ul>
+</div>
+<div class="keybox yellow accentkey fragment" data-fragment-index="3">
+<p><strong>Why Transformers won at scale:</strong></p>
+<ul>
+<li><strong>Predictable scaling:</strong> more parameters and compute reliably improve quality (like LLMs).</li>
+<li><strong>Modality-agnostic:</strong> the same token backbone handles <strong>images, video (space-time patches), audio, and 3D</strong>.</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="dit-right">
+<div class="dit-fig f-dit">
+<p><img src="assets/figs/diffusion_transformers.png" alt="Diffusion Transformer (DiT) architecture from Peebles &amp; Xie 2023"></p>
+<div class="dit-cap">
+<p>DiT (Peebles &amp; Xie 2023) · Flow Matching outputs velocity <span class="math inline">\(\net{u^\theta_t}\)</span> directly (no <span class="math inline">\(\Sigma\)</span> head).</p>
+</div>
+</div>
+<div class="dit-fig f-clip fragment" data-fragment-index="2">
+<p><img src="assets/figs/clip.png" alt="CLIP contrastive text and image encoder from Radford et al. 2021"></p>
+<div class="dit-cap">
+<p>CLIP (Radford et al.&nbsp;2021): aligns text &amp; image pairs contrastively; frozen Text Encoder embeds prompt <span class="math inline">\(y\)</span>.</p>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="inside-a-large-scale-production-flow-matching-model-stable-diffusion-3" class="slide level2 smaller sd3-slide">
+<h2>Inside a large-scale production flow matching model: Stable Diffusion 3</h2>
+<div class="columns sd3-cols">
+<div class="column" style="width:41%;">
+<div class="sd3-left">
+<div class="sd3-card c-blue">
+<p><strong>1. Latent space (16-ch VAE):</strong> Encodes <span class="math inline">\(1024 \times 1024 \times 3\)</span> images into <span class="math inline">\(128 \times 128 \times 16\)</span> latents <span class="math inline">\(z_\ell\)</span>, then <code>Patching</code> turns noisy <span class="math inline">\(x_t\)</span> into image tokens <span class="math inline">\(x\)</span>.</p>
+</div>
+<div class="sd3-card c-green fragment">
+<p><strong>2. Three frozen text encoders:</strong> <strong>CLIP-G/14</strong>, <strong>CLIP-L/14</strong>, and <strong>T5-XXL</strong> embed prompt <span class="math inline">\(y\)</span>. Pooled CLIP + timestep <span class="math inline">\(t\)</span> drive modulation (labeled <span class="math inline">\(y\)</span> in <code>(a)</code>); token sequences form text stream <span class="math inline">\(c\)</span>.</p>
+</div>
+<div class="sd3-card c-purple fragment">
+<p><strong>3. MMDiT backbone (Joint Attention):</strong> Separate Transformer weights for text <span class="math inline">\(c\)</span> and image <span class="math inline">\(x\)</span>, fused inside shared <strong>Joint Attention</strong> <code>(b)</code> so both modalities update each other.</p>
+</div>
+<div class="sd3-card c-orange fragment">
+<p><strong>4. Rectified Flow (CondOT) + CFG:</strong> Straight path <span class="math inline">\(x_t = t\,z_\ell + (1-t)\,\epsilon\)</span> with logit-normal <span class="math inline">\(t\)</span> sampling and label dropout <span class="math inline">\(\eta\)</span>; sampled in ~28 ODE steps with CFG <span class="math inline">\(\tilde u_t = (1-\marg{w})\net{u^\theta_t(\cdot\mid\varnothing)} + \marg{w}\net{u^\theta_t(\cdot\mid y)}\)</span>.</p>
+</div>
+</div>
+</div><div class="column" style="width:59%;">
+<div class="sd3-right">
+<div class="sd3-fig">
+<p><img src="assets/figs/sd3.png" alt="Stable Diffusion 3 MMDiT architecture from Esser et al. 2024"></p>
+<div class="sd3-cap">
+<p>Esser et al.&nbsp;(2024) · Stable Diffusion 3 (MMDiT): (a) full conditioning &amp; latent pipeline, (b) one dual-stream MMDiT block.</p>
+</div>
+</div>
+</div>
+</div></div>
+<div class="keybox yellow accentkey sd3-takeaway fragment">
+<p><strong>All of Parts 1 &amp; 2 in one model:</strong> <strong>VAE</strong> (latent space) + <strong>CLIP &amp; T5</strong> (prompt embedding) + <strong>MMDiT</strong> (Transformer <span class="math inline">\(\net{u^\theta_t}\)</span>) + <strong>CondOT</strong> (straight paths) + <strong>CFG</strong> (guidance).</p>
+</div>
+</section></section>
+<section>
+<section id="wrap-up" class="title-slide slide level1 center">
+<h1>Wrap-up</h1>
+
+</section>
+<section id="the-big-picture" class="slide level2 bp-slide">
+<h2>The big picture</h2>
+<div class="bp-grid">
+<div class="bp-card c-blue fragment">
+<p><strong>1. Goal of deep generative modeling</strong></p>
+<p>Learn a model that can produce <strong>new samples</strong> whose statistical characteristics resemble those of the observed data distribution <span class="math inline">\(\pdata\)</span>.</p>
+</div>
+<div class="bp-card c-green fragment">
+<p><strong>2. Flow matching</strong></p>
+<p>Instead of modeling <span class="math inline">\(\pdata\)</span> directly, train a vector field <span class="math inline">\(\net{u^\theta_t}\)</span> via simple regression whose ODE flow maps simple noise to <span class="math inline">\(\pdata\)</span>:</p>
+<p><span class="math display">\[X_0 \sim \pinit \;\;\xrightarrow{\;\;\frac{dX_t}{dt} = \net{u^\theta_t(X_t)}\;\;}\;\; X_1 \sim \pdata\]</span></p>
+</div>
+<div class="bp-card c-purple fragment">
+<p><strong>3. Intractable FM <span class="math inline">\(\Rightarrow\)</span> tractable CFM</strong></p>
+<p><span class="math inline">\(\mathcal{L}_{\text{FM}}\)</span> is intractable, but has the <strong>exact same minimizer</strong> as Conditional Flow Matching:</p>
+<p><span class="math display">\[\mathcal{L}_{\text{CFM}}(\theta) = \E_{t,\,z,\,x}\big\|\net{u^\theta_t(x)} - \cond{u^{\text{target}}_t(x\mid z)}\big\|^2\]</span></p>
+<p><strong>CondOT recipe:</strong> sample <span class="math inline">\(t \sim \mathcal{U}[0,1]\)</span>, <span class="math inline">\(z \sim \pdata\)</span>, <span class="math inline">\(\epsilon \sim \N(0,I)\)</span>; blend <span class="math inline">\(x_t = tz + (1-t)\epsilon\)</span>; regress <span class="math inline">\(\net{u^\theta_t(x_t)}\)</span> onto <span class="math inline">\(z - \epsilon\)</span>.</p>
+</div>
+<div class="bp-card c-orange fragment">
+<p><strong>4. Guided generation via CFG</strong></p>
+<p><strong>Train</strong> with random prompt dropout (<span class="math inline">\(y \leftarrow \varnothing\)</span> with prob. <span class="math inline">\(\eta\)</span>):</p>
+<p><span class="math display">\[\mathcal{L}^{\text{CFG}}_{\text{CFM}}(\theta) = \E_{t,\,(z,y),\,x}\big\|\net{u^\theta_t(x\mid y)} - \cond{u^{\text{target}}_t(x\mid z)}\big\|^2\]</span></p>
+<p><strong>Sample</strong> by reinforcing prompt <span class="math inline">\(y\)</span> with guidance scale <span class="math inline">\(\marg{w} &gt; 1\)</span>:</p>
+<p><span class="math display">\[\tilde u_t(x\mid y) = (1 - \marg{w})\,\net{u^\theta_t(x\mid \varnothing)} + \marg{w}\,\net{u^\theta_t(x\mid y)}\]</span></p>
+</div>
+</div>
+<div class="keybox yellow accentkey bp-punch fragment">
+<p><strong>5. Flow &amp; diffusion models are cool!</strong> One unified transport recipe powers images, video, audio, proteins, and robotics.</p>
+</div>
+</section>
+<section id="perspectives-opinions-are-my-own" class="slide level2 smaller persp-slide">
+<h2>Perspectives (opinions are my own)</h2>
+<div class="persp-grid">
+<div class="persp-card c-blue fragment">
+<p><strong>1. Chasing the free lunch: fast, high-quality sampling</strong></p>
+<ul>
+<li>Straight training lines still curve after marginal averaging (SD3 takes ~28 ODE steps).</li>
+<li>Goal: <strong>1–4 step generation</strong> with no drop in fidelity or diversity.</li>
+<li><em>Examples:</em> <strong>Rectified Flows</strong> (reflow / straightening), <strong>MeanFlow</strong>, <strong>Shortcut</strong>, and <strong>Consistency models</strong>.</li>
+</ul>
+</div>
+<div class="persp-card c-orange fragment">
+<p><strong>2. Back to pixel space (no VAE?)</strong></p>
+<ul>
+<li>VAEs cut compute, but lose fine text/texture and add a two-stage bottleneck.</li>
+<li>End-to-end pixel-space Transformers are closing the quality gap rapidly.</li>
+<li><em>Examples:</em> <strong>JiT</strong> (<em>Just image Transformers</em>, clean <span class="math inline">\(x\)</span>-prediction on the manifold) and <strong>PixelDiT</strong> (dual patch + pixel Transformer).</li>
+</ul>
+</div>
+<div class="persp-card c-green fragment">
+<p><strong>3. Making use of frozen representations</strong></p>
+<ul>
+<li>Generators waste compute re-learning semantics that frozen SSL encoders (e.g.&nbsp;DINOv2) already know.</li>
+<li>Aligning or conditioning flows on frozen features speeds up training dramatically.</li>
+<li><em>Examples:</em> <strong>REPA</strong>, <strong>RECON</strong>, <strong>DINO forcing</strong>, and <strong>RAD</strong>.</li>
+</ul>
+</div>
+<div class="persp-card c-purple fragment">
+<p><strong>4. Preventing collapse in representation models</strong></p>
+<ul>
+<li>Flipping the arrow: <em>score / generative models helping representation learning</em>.</li>
+<li>Joint-embedding SSL risks collapse; a latent score model maximizes noise-smoothed entropy without negative pairs.</li>
+<li><em>Example:</em> Self-supervised collapse prevention with score-based entropy maximization (<strong>EBReg</strong>).</li>
+</ul>
+</div>
+</div>
+<div class="keybox yellow persp-foot fragment">
+<p><strong>An emerging two-way street:</strong> representation learning accelerates generative models, and score/flow models regularize representation learning.</p>
+</div>
+</section>
+<section id="thank-you" class="slide level2 center ty-slide">
+<h2>Thank you</h2>
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/thank_you_flow.mp4" class="ty-video">
+</video>
+<div class="ty-q">
+<p>Questions?</p>
+</div>
+</section>
+<section id="resources" class="slide level2 smaller res-slide">
+<h2>Resources</h2>
+<div class="res-grid">
+<div class="res-card">
+<p><strong>Core lecture notes &amp; foundations</strong></p>
+<ul>
+<li>P. Holderrieth &amp; E. Erives, <a href="https://diffusion.csail.mit.edu/2026/index.html"><em>An Introduction to Flow Matching and Diffusion Models</em></a> (MIT 6.S184 notes &amp; labs)</li>
+<li>R. T. Q. Chen, Y. Lipman &amp; H. Ben-Hamu, <a href="https://neurips.cc/virtual/2024/tutorial/99531"><em>Flow Matching for Generative Modeling</em></a> (NeurIPS 2024 Tutorial)</li>
+<li><a href="https://arxiv.org/abs/2510.21890"><em>The Principles of Diffusion Models</em></a> (book, arXiv:2510.21890)</li>
+<li>Y. Lipman et al., <em>Flow Matching for Generative Modeling</em> (2022); <em>Flow Matching Guide and Code</em> (2024)</li>
+<li>X. Liu et al., <em>Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow</em> (2022)</li>
+<li>M. Albergo et al., <em>Building Normalizing Flows with Stochastic Interpolants</em> (2022)</li>
+<li>J. Ho et al., <em>Denoising Diffusion Probabilistic Models (DDPM)</em> (2020); Y. Song et al., <em>Score-Based SDEs</em> (2021)</li>
+<li>J. Ho &amp; T. Salimans, <em>Classifier-Free Diffusion Guidance</em> (2022)</li>
+</ul>
+</div>
+<div class="res-card">
+<p><strong>Scaling up &amp; perspectives reading</strong></p>
+<ul>
+<li>R. Rombach et al., <em>High-Resolution Image Synthesis with Latent Diffusion Models</em> (CVPR 2022)</li>
+<li>W. Peebles &amp; S. Xie, <em>DiT</em> (ICCV 2023); A. Radford et al., <em>CLIP</em> (2021); P. Esser et al., <em>SD3</em> (2024)</li>
+<li><strong>Pixel-space:</strong> T. Li &amp; K. He, <em>Back to Basics (JiT)</em> (2025); <em>PixelDiT</em></li>
+<li><strong>REPA:</strong> <a href="https://arxiv.org/abs/2410.06940"><em>Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think</em></a></li>
+<li><strong>Dino Forcing:</strong> <a href="https://arxiv.org/abs/2610.11751"><em>Dino Forcing Flow Models: Do not denoise what you can predict</em></a></li>
+<li><strong>RAD:</strong> <a href="https://arxiv.org/abs/2611.38485v1"><em>Representation-Augmented Diffusions</em></a></li>
+<li><strong>Also:</strong> <em>RECON</em>, <em>EBReg</em> (score-based entropy maximization for SSL)</li>
+</ul>
+</div>
+</div>
+<div class="keybox blue res-extra">
+<p><strong>Extra slides follow next:</strong> Brownian motion, SDEs, Score Functions, Score Matching, DDPM, and mathematical proofs are included uncounted after this slide.</p>
+</div>
+</section></section>
+<section id="extra-diffusion-sdes-score-matching" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>Extra: Diffusion, SDEs &amp; Score Matching</h1>
+
+</section>
+
+<section>
+<section id="adding-a-random-walk" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>Adding a random walk</h1>
+
+</section>
+<section id="brownian-motion" class="slide level2" data-visibility="uncounted">
+<h2>Brownian motion</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="small">
+<p>A <strong>Brownian motion</strong> <span class="math inline">\(W_t\)</span> is the continuous-time limit of a random walk:</p>
+<ul>
+<li><span class="math inline">\(W_0 = 0\)</span></li>
+<li><strong>Gaussian increments:</strong> <span class="math inline">\(W_t - W_s \sim \N(0,(t-s)I)\)</span> for <span class="math inline">\(s&lt;t\)</span></li>
+<li><strong>independent increments</strong> on disjoint intervals</li>
+</ul>
+</div>
+<div class="fragment small">
+<p>Simulate it on a grid with step <span class="math inline">\(h\)</span>: <span class="math display">\[
+W_{t+h} = W_t + \sqrt{h}\,\epsilon_t,\qquad \epsilon_t\sim\N(0,I)
+\]</span></p>
+</div>
+<div class="fragment keybox small">
+<p>Note the <span class="math inline">\(\sqrt h\)</span>, not <span class="math inline">\(h\)</span>. The spread grows like <span class="math inline">\(\sqrt t\)</span>, and paths are continuous but nowhere differentiable, so “<span class="math inline">\(\dot W_t\)</span>” doesn’t exist.</p>
+</div>
+</div><div class="column" style="width:48%;">
+<p><img data-src="assets/figs/brownian.png" style="width:100.0%"></p>
+</div></div>
+</section>
+<section id="brownian-motion-in-2d" class="slide level2" data-visibility="uncounted">
+<h2>Brownian motion in 2D</h2>
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/brownian_2d.mp4" height="520" style="display:block;margin:auto">
+</video>
+</section>
+<section id="from-odes-to-sdes" class="slide level2" data-visibility="uncounted">
+<h2>From ODEs to SDEs</h2>
+<p>An ODE has a velocity. An <strong>SDE</strong> adds a random kick on top:</p>
+<p><span class="math display">\[
+\underbrace{dX_t = u_t(X_t)\,dt}_{\text{ODE (flow)}} \;+\; \underbrace{\sigma_t\, dW_t}_{\text{random walk}}
+\]</span></p>
+<div class="fragment">
+<p>What it means is defined by its simulation, the <strong>Euler–Maruyama</strong> method:</p>
+<p><span class="math display">\[
+X_{t+h} = X_t + h\,u_t(X_t) + \sqrt{h}\,\sigma_t\,\epsilon_t,\qquad \epsilon_t\sim\N(0,I)
+\]</span></p>
+</div>
+<div class="fragment">
+<div class="small">
+<ul>
+<li><span class="math inline">\(u_t\)</span> is the <strong>drift</strong> (deterministic part), and <span class="math inline">\(\sigma_t\ge 0\)</span> is the <strong>diffusion coefficient</strong> (how much noise).</li>
+<li><span class="math inline">\(\sigma_t = 0\)</span> gives back the ODE from Part 1.</li>
+<li>With <span class="math inline">\(\sigma_t&gt;0\)</span>, the same <span class="math inline">\(X_0\)</span> gives a <strong>different</strong> <span class="math inline">\(X_1\)</span> each time. The trajectory is random, not just the start.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="example-the-ornsteinuhlenbeck-process" class="slide level2" data-visibility="uncounted">
+<h2>Example: the Ornstein–Uhlenbeck process</h2>
+<p><span class="math display">\[
+dX_t = -\theta X_t\,dt + \sigma\,dW_t
+\]</span></p>
+
+<img data-src="assets/figs/ou_process.png" style="width:100.0%" class="r-stretch"><div class="small">
+<p>The drift pulls toward 0 and the noise pushes away. The two balance at a <strong>stationary distribution</strong> <span class="math inline">\(\N\!\left(0,\tfrac{\sigma^2}{2\theta}I\right)\)</span>. More noise gives wider spread, but the process still settles. <em>Noise does not have to destroy structure if the drift compensates.</em></p>
+</div>
+</section>
+<section id="diffusion-models" class="slide level2" data-visibility="uncounted">
+<h2>Diffusion models</h2>
+<p>A <strong>diffusion model</strong> is an SDE whose drift is a neural network:</p>
+<p><span class="math display">\[
+X_0\sim\pinit,\qquad dX_t = \net{u^\theta_t}(X_t)\,dt + \sigma_t\,dW_t
+\qquad\text{Goal: } X_1\sim\pdata
+\]</span></p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a><span class="co"># Algorithm 2: Euler–Maruyama sampling</span></span>
+<span id="cb5-2"><a href="" aria-label="2"></a>x <span class="op">=</span> torch.randn(n_samples, d)      <span class="co"># X_0 ~ p_init</span></span>
+<span id="cb5-3"><a href="" aria-label="3"></a>h <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> n_steps</span>
+<span id="cb5-4"><a href="" aria-label="4"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n_steps):</span>
+<span id="cb5-5"><a href="" aria-label="5"></a>    t <span class="op">=</span> i <span class="op">*</span> h</span>
+<span id="cb5-6"><a href="" aria-label="6"></a>    x <span class="op">=</span> (x <span class="op">+</span> h <span class="op">*</span> u_theta(x, t)</span>
+<span id="cb5-7"><a href="" aria-label="7"></a>           <span class="op">+</span> sigma(t) <span class="op">*</span> h<span class="op">**</span><span class="fl">0.5</span> <span class="op">*</span> torch.randn_like(x))</span>
+<span id="cb5-8"><a href="" aria-label="8"></a><span class="cf">return</span> x                           <span class="co"># X_1 ≈ p_data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:40%;">
+<div class="small">
+<p><strong>The question for this part:</strong> which drift <span class="math inline">\(\net{u^\theta_t}\)</span> makes <span class="math inline">\(X_1\sim\pdata\)</span> <em>when there is noise</em>?</p>
+<div class="fragment">
+<p>The ODE target <span class="math inline">\(\marg{u_t}\)</span> from Part 1 won’t do: the noise would blur the samples. We need a <strong>correction term</strong>, and it is the <strong>score</strong>.</p>
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="score-functions" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>Score functions</h1>
+
+</section>
+<section id="the-score-an-arrow-towards-high-density" class="slide level2" data-visibility="uncounted">
+<h2>The score: an arrow towards high density</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>The <strong>score</strong> of a density <span class="math inline">\(q\)</span> is</p>
+<p><span class="math display">\[
+\nabla_x \log q(x)
+\]</span></p>
+<div class="small">
+<ul>
+<li>points in the direction where the density <strong>increases fastest</strong></li>
+<li>does <strong>not</strong> need the normalising constant: <span class="math inline">\(\nabla\log\frac{\tilde q}{Z} = \nabla\log\tilde q\)</span></li>
+<li>is zero at modes and large in low-density regions</li>
+</ul>
+</div>
+</div><div class="column" style="width:55%;">
+<p><img data-src="assets/figs/score_field.png" style="width:100.0%"></p>
+</div></div>
+<div class="fragment keybox yellow small">
+<p>Remember the problem from Part 1: densities need <span class="math inline">\(Z(\theta)\)</span>. <strong>Scores don’t.</strong> That is why score-based models were the first likelihood-style models to scale.</p>
+</div>
+</section>
+<section id="conditional-and-marginal-score" class="slide level2" data-visibility="uncounted">
+<h2>Conditional and marginal score</h2>
+<p>Same structure as the vector fields in Part 1:</p>
+<p><span class="math display">\[
+\cond{\nabla\log p_t(x\mid z)} \quad\text{(conditional score)}
+\qquad\qquad
+\marg{\nabla\log p_t(x)} \quad\text{(marginal score)}
+\]</span></p>
+<div class="fragment">
+<p>The marginal score is again a <strong>posterior average</strong> of conditional scores:</p>
+<p><span class="math display">\[
+\marg{\nabla\log p_t(x)} = \frac{\int \nabla \cond{p_t(x|z)}\,\pdata(z)\,dz}{\marg{p_t(x)}}
+= \int \cond{\nabla\log p_t(x|z)}\;\underbrace{\frac{\cond{p_t(x|z)}\,\pdata(z)}{\marg{p_t(x)}}}_{\text{posterior } p(z|x,t)}\,dz
+\]</span></p>
+</div>
+<div class="fragment">
+<p>For the Gaussian path <span class="math inline">\(\cond{p_t(\cdot|z)} = \N(\alpha_t z, \beta_t^2 I)\)</span> the conditional score is in closed form:</p>
+<p><span class="math display">\[
+\cond{\nabla\log p_t(x|z)} = -\frac{x - \alpha_t z}{\beta_t^2} \;=\; -\frac{\epsilon}{\beta_t}\quad\text{when } x = \alpha_t z + \beta_t\epsilon
+\]</span></p>
+</div>
+</section>
+<section id="score-velocity-one-conversion-formula" class="slide level2" data-visibility="uncounted">
+<h2>Score ↔︎ velocity: one conversion formula</h2>
+<p>Both <span class="math inline">\(\cond{u_t(x|z)}\)</span> and <span class="math inline">\(\cond{\nabla\log p_t(x|z)}\)</span> are <strong>linear</strong> in <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span>, so we can convert:</p>
+<div class="keybox">
+<p><strong>Proposition 1 (conversion).</strong> For <span class="math inline">\(\cond{p_t(x|z)}=\N(\alpha_t z,\beta_t^2 I)\)</span>: <span class="math display">\[
+\marg{u_t(x)} = a_t\,\marg{\nabla\log p_t(x)} + b_t\,x,\qquad
+a_t = \beta_t^2\frac{\dot\alpha_t}{\alpha_t} - \dot\beta_t\beta_t,\quad b_t = \frac{\dot\alpha_t}{\alpha_t}
+\]</span> (the same identity holds for the conditional versions).</p>
+</div>
+<div class="fragment">
+<p>For <strong>CondOT</strong> (<span class="math inline">\(\alpha_t=t\)</span>, <span class="math inline">\(\beta_t=1-t\)</span>): <span class="math inline">\(\;a_t = \frac{1-t}{t}\)</span>, <span class="math inline">\(b_t = \frac1t\)</span>, so</p>
+<p><span class="math display">\[
+\marg{u_t(x)} = \frac{x + (1-t)\,\marg{\nabla\log p_t(x)}}{t}
+\qquad\Longleftrightarrow\qquad
+\marg{\nabla\log p_t(x)} = \frac{t\,\marg{u_t(x)} - x}{1-t}
+\]</span></p>
+<div class="small fragment">
+<p><strong>Consequence:</strong> a trained flow-matching network <span class="math inline">\(\net{u^\theta_t}\)</span> <strong>already gives us the score</strong> at no extra cost.</p>
+</div>
+</div>
+</section></section>
+<section>
+<section id="the-sde-extension-trick" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>The SDE extension trick</h1>
+
+</section>
+<section id="same-marginals-any-amount-of-noise" class="slide level2" data-visibility="uncounted">
+<h2>Same marginals, any amount of noise</h2>
+<div class="keybox pink">
+<p><strong>Theorem 17 (SDE extension trick).</strong> For any <span class="math inline">\(\sigma_t\ge0\)</span>, <span class="math display">\[
+X_0\sim\pinit,\qquad dX_t = \Big[\marg{u_t(X_t)} + \frac{\sigma_t^2}{2}\,\marg{\nabla\log p_t(X_t)}\Big]dt + \sigma_t\,dW_t
+\]</span> <span class="math inline">\(\Longrightarrow\;X_t\sim \marg{p_t}\)</span> for all <span class="math inline">\(t\)</span>. In particular <span class="math inline">\(X_1\sim\pdata\)</span>.</p>
+</div>
+<div class="fragment">
+<div class="small">
+<ul>
+<li><span class="math inline">\(\marg{u_t}\)</span>: the ODE drift from Part 1, which moves mass along the path</li>
+<li><span class="math inline">\(\sigma_t\,dW_t\)</span>: noise, which spreads mass out</li>
+<li><span class="math inline">\(\frac{\sigma_t^2}{2}\marg{\nabla\log p_t}\)</span>: the <strong>correction</strong>, which pulls mass back up the density by exactly as much as the noise spreads it</li>
+</ul>
+</div>
+</div>
+<div class="fragment">
+<div class="keybox yellow small">
+<p><span class="math inline">\(\sigma_t\)</span> is a <strong>free choice at sampling time</strong>. The same trained network gives a deterministic sampler (<span class="math inline">\(\sigma_t=0\)</span>) or a stochastic one. In practice, moderate noise can fix errors that build up along the trajectory.</p>
+</div>
+</div>
+</section>
+<section id="why-it-works-the-fokkerplanck-equation" class="slide level2" data-visibility="uncounted">
+<h2>Why it works: the Fokker–Planck equation</h2>
+<div class="keybox small">
+<p><strong>Theorem 19 (Fokker–Planck).</strong> <span class="math inline">\(X_t\)</span> of <span class="math inline">\(dX_t = v_t(X_t)dt + \sigma_t dW_t\)</span> has density <span class="math inline">\(p_t\)</span> iff <span class="math display">\[
+\partial_t p_t = \underbrace{-\operatorname{div}(p_t v_t)}_{\text{transport (continuity eq.)}} + \underbrace{\frac{\sigma_t^2}{2}\Delta p_t}_{\text{heat / diffusion}}
+\]</span></p>
+</div>
+<div class="fragment">
+<p>Proof sketch of the trick. Use <span class="math inline">\(\Delta p = \operatorname{div}(\nabla p) = \operatorname{div}(p\,\nabla\log p)\)</span> and plug in <span class="math inline">\(v_t = \marg{u_t} + \frac{\sigma_t^2}{2}\nabla\log \marg{p_t}\)</span>:</p>
+<p><span class="math display">\[
+-\operatorname{div}\!\Big(p_t\marg{u_t}\Big) - \frac{\sigma_t^2}{2}\operatorname{div}\!\Big(p_t\nabla\log p_t\Big) + \frac{\sigma_t^2}{2}\Delta p_t
+= -\operatorname{div}(p_t\marg{u_t}) = \partial_t p_t \quad\checkmark
+\]</span></p>
+</div>
+<div class="fragment">
+<div class="small">
+<p>The noise term and the score term <strong>cancel exactly</strong>. What’s left is the continuity equation from Part 1, which <span class="math inline">\(\marg{u_t}\)</span> already satisfies.</p>
+</div>
+</div>
+</section>
+<section id="explore-adding-noise-without-changing-the-marginals" class="slide level2" data-visibility="uncounted">
+<h2>Explore: adding noise without changing the marginals</h2>
+<div class="fm-widget" data-widget="sde-sigma">
+
+</div>
+</section>
+<section id="the-trained-model-ode-vs-sde" class="slide level2" data-visibility="uncounted">
+<h2>The trained model: ODE vs SDE</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/ode_vs_sde.mp4" width="100%">
+</video>
+<div class="small">
+<p>Same network as Part 1, score from the conversion formula, <span class="math inline">\(\sigma_t = \sigma(1-t)\)</span>. <strong>Trajectories differ, final samples don’t.</strong></p>
+</div>
+</div><div class="column" style="width:55%;">
+<p><img data-src="assets/figs/sde_sigma.png" style="width:100.0%"></p>
+</div></div>
+</section>
+<section id="special-case-langevin-dynamics" class="slide level2" data-visibility="uncounted">
+<h2>Special case: Langevin dynamics</h2>
+<p>If the path is <strong>static</strong>, <span class="math inline">\(\marg{p_t} = q\)</span> for all <span class="math inline">\(t\)</span>, then <span class="math inline">\(\marg{u_t}=0\)</span> and the trick gives</p>
+<p><span class="math display">\[
+dX_t = \frac{\sigma^2}{2}\nabla\log q(X_t)\,dt + \sigma\,dW_t
+\]</span></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="small">
+<ul>
+<li><span class="math inline">\(q\)</span> is <strong>stationary</strong>: if <span class="math inline">\(X_t\sim q\)</span>, it stays <span class="math inline">\(\sim q\)</span></li>
+<li>under mild conditions, <span class="math inline">\(X_t \to q\)</span> from <strong>any</strong> start</li>
+<li>only needs the score, so no normalising constant</li>
+<li>the basis of early score-based models and of MCMC (MALA)</li>
+</ul>
+</div>
+<div class="fragment keybox small">
+<p>Diffusion models can be read as Langevin dynamics on a <strong>moving</strong> target <span class="math inline">\(\marg{p_t}\)</span>, from easy (noise) to hard (data).</p>
+</div>
+</div><div class="column" style="width:50%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/langevin.mp4" height="420" style="display:block;margin:auto">
+</video>
+</div></div>
+</section></section>
+<section>
+<section id="score-matching" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>Score matching</h1>
+
+</section>
+<section id="learning-the-score" class="slide level2" data-visibility="uncounted">
+<h2>Learning the score</h2>
+<p>We need <span class="math inline">\(\net{s^\theta_t}(x)\approx\marg{\nabla\log p_t(x)}\)</span>. Same story as Part 1:</p>
+<p><span class="math display">\[
+\mathcal L_{\text{SM}}(\theta) = \E_{t,\,x\sim \marg{p_t}}\Big\|\net{s^\theta_t(x)} - \marg{\nabla\log p_t(x)}\Big\|^2 \qquad \text{❌ marginal score unknown}
+\]</span></p>
+<div class="fragment">
+<p><span class="math display">\[
+\mathcal L_{\text{DSM}}(\theta) = \E_{t,\,z\sim\pdata,\,x\sim \cond{p_t(\cdot|z)}}\Big\|\net{s^\theta_t(x)} - \cond{\nabla\log p_t(x|z)}\Big\|^2 \qquad\text{✓ closed form}
+\]</span></p>
+</div>
+<div class="fragment">
+<div class="keybox yellow">
+<p><strong>Theorem 22.</strong> <span class="math inline">\(\mathcal L_{\text{SM}} = \mathcal L_{\text{DSM}} + C\)</span>, so the gradients coincide and the minimiser is <span class="math inline">\(\net{s^{\theta^*}_t} = \marg{\nabla\log p_t}\)</span>.</p>
+</div>
+<div class="small">
+<p>The proof is identical to Theorem 12 (FM = CFM): the marginal score is the posterior mean of the conditional score, just like <span class="math inline">\(\marg{u_t}\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="gaussian-paths-predict-the-noise" class="slide level2" data-visibility="uncounted">
+<h2>Gaussian paths ⇒ predict the noise</h2>
+<p>Plug in <span class="math inline">\(x = \alpha_t z + \beta_t\epsilon\)</span> and <span class="math inline">\(\cond{\nabla\log p_t(x|z)} = -\epsilon/\beta_t\)</span>:</p>
+<p><span class="math display">\[
+\mathcal L_{\text{DSM}} = \E_{t,z,\epsilon}\Big\|\net{s^\theta_t}(\alpha_t z+\beta_t\epsilon) + \frac{\epsilon}{\beta_t}\Big\|^2
+= \E_{t,z,\epsilon}\,\frac{1}{\beta_t^2}\Big\|\beta_t\,\net{s^\theta_t}(\alpha_t z+\beta_t\epsilon) + \epsilon\Big\|^2
+\]</span></p>
+<div class="fragment">
+<div class="small">
+<p>Problem: as <span class="math inline">\(\beta_t\to0\)</span> the target <span class="math inline">\(\epsilon/\beta_t\)</span> blows up, so the loss is numerically unstable. DDPM’s fix: drop the weight and <strong>reparameterise</strong></p>
+</div>
+<p><span class="math display">\[
+\net{\epsilon^\theta_t}(x) := -\beta_t\,\net{s^\theta_t}(x)
+\qquad\Longrightarrow\qquad
+\boxed{\mathcal L_{\text{DDPM}}(\theta) = \E_{t,z,\epsilon}\,\big\|\net{\epsilon^\theta_t}(\alpha_t z+\beta_t\epsilon) - \epsilon\big\|^2}
+\]</span></p>
+</div>
+<div class="fragment">
+<div class="keybox small">
+<p>“Add noise to a clean example, then train a network to guess the noise.” This is the <strong>operational view</strong> from the intro: denoising diffusion is score matching.</p>
+</div>
+</div>
+</section>
+<section id="algorithm-4-training-a-denoising-diffusion-model" class="slide level2" data-visibility="uncounted">
+<h2>Algorithm 4: training a denoising diffusion model</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="" aria-label="1"></a><span class="cf">for</span> step <span class="kw">in</span> <span class="bu">range</span>(n_steps):</span>
+<span id="cb6-2"><a href="" aria-label="2"></a>    z   <span class="op">=</span> sample_data(batch)</span>
+<span id="cb6-3"><a href="" aria-label="3"></a>    eps <span class="op">=</span> torch.randn_like(z)</span>
+<span id="cb6-4"><a href="" aria-label="4"></a>    t   <span class="op">=</span> torch.rand(batch, <span class="dv">1</span>)</span>
+<span id="cb6-5"><a href="" aria-label="5"></a>    x   <span class="op">=</span> alpha(t) <span class="op">*</span> z <span class="op">+</span> beta(t) <span class="op">*</span> eps</span>
+<span id="cb6-6"><a href="" aria-label="6"></a>    loss <span class="op">=</span> ((eps_theta(x, t) <span class="op">-</span> eps)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb6-7"><a href="" aria-label="7"></a>    loss <span class="op">=</span> loss.<span class="bu">sum</span>(<span class="op">-</span><span class="dv">1</span>).mean()</span>
+<span id="cb6-8"><a href="" aria-label="8"></a>    opt.zero_grad()<span class="op">;</span> loss.backward()<span class="op">;</span> opt.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="small">
+<p>Same as the CFM loop from Part 1; only the target changed from <code>z - eps</code> to <code>eps</code>.</p>
+</div>
+</div><div class="column" style="width:45%;">
+<div class="small">
+<p><strong>Sampling:</strong> convert <span class="math inline">\(\net{\epsilon^\theta}\)</span> to a score or a velocity, then run the ODE or the SDE. For CondOT: <span class="math display">\[
+\net{u^\theta_t}(x) = \frac{x - \net{\epsilon^\theta_t}(x)}{t}
+\]</span> (singular at <span class="math inline">\(t=0\)</span>, so start from a small <span class="math inline">\(t_0&gt;0\)</span>).</p>
+</div>
+<p><img data-src="assets/figs/dsm_vs_fm.png" style="width:100.0%"></p>
+</div></div>
+</section>
+<section id="translating-notation" class="slide level2" data-visibility="uncounted">
+<h2>Translating notation</h2>
+<p>Papers use two conventions. <strong>Same maths, different labels:</strong></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>This lecture (MIT notes)</th>
+<th>DDPM / score-SDE papers / intro reading</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>time direction</td>
+<td><span class="math inline">\(t=0\)</span> noise → <span class="math inline">\(t=1\)</span> data</td>
+<td><span class="math inline">\(t=0\)</span> data → <span class="math inline">\(t=T\)</span> (or 1) noise</td>
+</tr>
+<tr class="even">
+<td>data point</td>
+<td><span class="math inline">\(z\)</span></td>
+<td><span class="math inline">\(x_0\)</span></td>
+</tr>
+<tr class="odd">
+<td>noisy point</td>
+<td><span class="math inline">\(x = \alpha_t z + \beta_t\epsilon\)</span></td>
+<td><span class="math inline">\(x_t = \alpha_t x_0 + \sigma_t\epsilon\)</span></td>
+</tr>
+<tr class="even">
+<td>CondOT / rectified flow</td>
+<td><span class="math inline">\(x = tz+(1-t)\epsilon\)</span></td>
+<td><span class="math inline">\(x_t = (1-t)x_0 + t\epsilon\)</span></td>
+</tr>
+<tr class="odd">
+<td>sampling</td>
+<td>integrate forward <span class="math inline">\(0\to1\)</span></td>
+<td>“reverse process” <span class="math inline">\(T\to 0\)</span></td>
+</tr>
+<tr class="even">
+<td>noise level</td>
+<td><span class="math inline">\(\beta_t\)</span> (<span class="math inline">\(\beta_1 = 0\)</span>)</td>
+<td><span class="math inline">\(\sigma_t\)</span> (also <span class="math inline">\(\beta_t\)</span> in DDPM’s variance schedule!)</td>
+</tr>
+</tbody>
+</table>
+<div class="small">
+<p>When reading a paper, first find out <strong>which end is the data</strong> and <strong>what the network predicts</strong>.</p>
+</div>
+</section>
+<section id="one-model-four-parameterisations" class="slide level2" data-visibility="uncounted">
+<h2>One model, four parameterisations</h2>
+<p>For <span class="math inline">\(x = \alpha_t z + \beta_t\epsilon\)</span>, every common target is a <strong>posterior mean</strong>, and any one gives the others:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>network predicts</th>
+<th>regression target</th>
+<th>recovered from <span class="math inline">\((\hat z,\hat\epsilon) = (\E[z\mid x],\,\E[\epsilon\mid x])\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>velocity</strong> <span class="math inline">\(\net{u^\theta_t}\)</span> (flow matching)</td>
+<td><span class="math inline">\(\dot\alpha_t z + \dot\beta_t\epsilon\)</span></td>
+<td><span class="math inline">\(\dot\alpha_t\hat z + \dot\beta_t\hat\epsilon\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>noise</strong> <span class="math inline">\(\net{\epsilon^\theta_t}\)</span> (DDPM)</td>
+<td><span class="math inline">\(\epsilon\)</span></td>
+<td><span class="math inline">\(\hat\epsilon\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>data</strong> <span class="math inline">\(\net{\hat z^\theta_t}\)</span> (denoiser / <span class="math inline">\(x_0\)</span>-pred.)</td>
+<td><span class="math inline">\(z\)</span></td>
+<td><span class="math inline">\(\hat z\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>score</strong> <span class="math inline">\(\net{s^\theta_t}\)</span> (score matching)</td>
+<td><span class="math inline">\(-\epsilon/\beta_t\)</span></td>
+<td><span class="math inline">\(-\hat\epsilon/\beta_t\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<div class="small">
+<p>They are tied by <span class="math inline">\(x = \alpha_t\hat z + \beta_t\hat\epsilon\)</span>. For CondOT: <span class="math inline">\(\;\hat z = x + (1-t)\,u,\quad \hat\epsilon = x - t\,u,\quad s = \frac{t\,u - x}{1-t}\)</span>.</p>
+</div>
+<div class="keybox yellow small">
+<p><strong>Flow matching and diffusion are the same family of models.</strong> They differ in the path (<span class="math inline">\(\alpha_t,\beta_t\)</span>), the target (above), the loss weighting over <span class="math inline">\(t\)</span>, and whether you sample with <span class="math inline">\(\sigma_t=0\)</span> or <span class="math inline">\(\sigma_t&gt;0\)</span>.</p>
+</div>
+</div>
+</section></section>
+<section>
+<section id="backup-slides-part-2" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>Backup slides: Part 2</h1>
+
+</section>
+<section id="proof-of-the-fokkerplanck-equation-sketch" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Proof of the Fokker–Planck equation (sketch)</h2>
+<p>Take a smooth test function <span class="math inline">\(f\)</span>. Itô’s lemma / a second-order Taylor expansion of one Euler–Maruyama step:</p>
+<p><span class="math display">\[
+f(X_{t+h}) = f(X_t) + \nabla f(X_t)^\top\big(h\,v_t + \sqrt h\,\sigma_t\epsilon\big) + \tfrac12\big(\sqrt h\sigma_t\epsilon\big)^{\!\top}\nabla^2 f(X_t)\big(\sqrt h\sigma_t\epsilon\big) + o(h)
+\]</span></p>
+<p>Take expectations, using <span class="math inline">\(\E[\epsilon]=0\)</span> and <span class="math inline">\(\E[\epsilon\epsilon^\top]=I\)</span>:</p>
+<p><span class="math display">\[
+\frac{d}{dt}\E[f(X_t)] = \E\Big[\nabla f(X_t)^\top v_t(X_t) + \tfrac{\sigma_t^2}{2}\Delta f(X_t)\Big]
+\]</span></p>
+<p>Write both sides as integrals against <span class="math inline">\(p_t\)</span> and integrate by parts:</p>
+<p><span class="math display">\[
+\int f\,\partial_t p_t\,dx = \int f\Big(-\operatorname{div}(p_t v_t) + \tfrac{\sigma_t^2}{2}\Delta p_t\Big)dx
+\]</span></p>
+<p>This holds for all <span class="math inline">\(f\)</span>, hence <span class="math inline">\(\partial_t p_t = -\operatorname{div}(p_tv_t) + \frac{\sigma_t^2}{2}\Delta p_t\)</span>. The converse (uniqueness) is in Appendix B of the notes. <span class="math inline">\(\blacksquare\)</span></p>
+</section>
+<section id="proof-of-the-conversion-formula-condot" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Proof of the conversion formula (CondOT)</h2>
+<p>Conditional quantities for <span class="math inline">\(x = tz + (1-t)\epsilon\)</span>:</p>
+<p><span class="math display">\[
+\cond{u_t(x|z)} = \frac{z-x}{1-t},\qquad \cond{\nabla\log p_t(x|z)} = -\frac{x-tz}{(1-t)^2}
+\]</span></p>
+<p>From the score, <span class="math inline">\(tz = x + (1-t)^2\,\cond{\nabla\log p_t(x|z)}\)</span>. Substitute into <span class="math inline">\(\cond{u_t}\)</span>:</p>
+<p><span class="math display">\[
+\cond{u_t(x|z)} = \frac{1}{1-t}\Big(\frac{x + (1-t)^2\cond{\nabla\log p_t}}{t} - x\Big)
+= \frac{x}{t} + \frac{1-t}{t}\,\cond{\nabla\log p_t(x|z)}
+\]</span></p>
+<p>This is linear with coefficients independent of <span class="math inline">\(z\)</span>, so taking the posterior expectation <span class="math inline">\(\E[\,\cdot\,|x]\)</span> of both sides gives the marginal identity:</p>
+<p><span class="math display">\[
+\marg{u_t(x)} = \frac{x}{t} + \frac{1-t}{t}\,\marg{\nabla\log p_t(x)}\qquad\blacksquare
+\]</span></p>
+</section></section>
+<section>
+<section id="backup-slides-part-1" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>Backup slides: Part 1</h1>
+
+</section>
+<section id="full-proof-mathcal-l_textfm-mathcal-l_textcfm-c" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Full proof: <span class="math inline">\(\mathcal L_{\text{FM}} = \mathcal L_{\text{CFM}} + C\)</span></h2>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal L_{\text{FM}}(\theta) &amp;= \E_{t,\,x\sim \marg{p_t}}\big[\|\net{u^\theta_t(x)}\|^2\big] - 2\,\E_{t,\,x\sim \marg{p_t}}\big[\net{u^\theta_t(x)}^\top \marg{u_t(x)}\big] + C_1\\[2pt]
+\E_{t,\,x\sim \marg{p_t}}\big[\net{u^\theta_t(x)}^\top \marg{u_t(x)}\big] &amp;= \int_0^1\!\!\int \marg{p_t(x)}\,\net{u^\theta_t(x)}^\top \int \cond{u_t(x|z)}\frac{\cond{p_t(x|z)}\pdata(z)}{\marg{p_t(x)}}\,dz\,dx\,dt\\
+&amp;= \int_0^1\!\!\iint \net{u^\theta_t(x)}^\top \cond{u_t(x|z)}\;\cond{p_t(x|z)}\,\pdata(z)\,dz\,dx\,dt
+= \E_{t,\,z,\,x\sim \cond{p_t(\cdot|z)}}\big[\net{u^\theta_t(x)}^\top \cond{u_t(x|z)}\big]\\[2pt]
+\Rightarrow\ \mathcal L_{\text{FM}}(\theta) &amp;= \E_{t,z,x}\big[\|\net{u^\theta_t(x)}\|^2 - 2\net{u^\theta_t(x)}^\top\cond{u_t(x|z)} + \|\cond{u_t(x|z)}\|^2\big] - \E\|\cond{u_t(x|z)}\|^2 + C_1\\
+&amp;= \mathcal L_{\text{CFM}}(\theta) + \underbrace{C_1 + C_2}_{C}
+\end{aligned}
+\]</span></p>
+</section>
+<section id="reading-the-cfm-animation-why-fix-x" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Reading the CFM animation: why fix <span class="math inline">\(x\)</span>?</h2>
+<div class="cfm-explainer">
+<p>During actual CFM training, <span class="math inline">\(t\)</span>, <span class="math inline">\(z \sim \pdata\)</span>, <span class="math inline">\(\epsilon \sim \pinit\)</span>, and <span class="math inline">\(x = t z + (1-t)\epsilon\)</span> are all sampled <strong>randomly</strong> at every step across all of space.</p>
+<p>The animation puts a <strong>microscope on one fixed <span class="math inline">\((x, t)\)</span></strong> using the law of total expectation: <span class="math display">\[
+\mathcal L_{\text{CFM}}(\theta) = \E_{t,\, x \sim \marg{p_t}}\!\Big[\;\underbrace{\E_{z \sim p(z \mid x, t)}\!\big[\big\|\net{u^\theta_t(x)} - \cond{u^{\text{target}}_t(x\mid z)}\big\|^2\big]}_{\text{what happens at one fixed }(x, t)}\;\Big]
+\]</span></p>
+<ul>
+<li><strong>Crossing lines (<span class="math inline">\(\epsilon \to x \to z\)</span>):</strong> many different random pairs <span class="math inline">\((\epsilon, z)\)</span> land at the <em>same</em> point <span class="math inline">\(x\)</span> at time <span class="math inline">\(t\)</span> (e.g.&nbsp;an upper-mode <span class="math inline">\(z\)</span> with a lower <span class="math inline">\(\epsilon\)</span>, or a lower-mode <span class="math inline">\(z\)</span> with an upper <span class="math inline">\(\epsilon\)</span>).</li>
+<li><strong>Blue arrows (<span class="math inline">\(\cond{z - \epsilon}\)</span>):</strong> each pair gives a conflicting conditional velocity pointing toward its own <span class="math inline">\(z\)</span>, weighted in frequency by the posterior <span class="math inline">\(p(z \mid x, t)\)</span>.</li>
+<li><strong>Green arrow (<span class="math inline">\(\net{u^\theta_t(x)}\)</span>):</strong> the network only receives <span class="math inline">\((x, t)\)</span> (never <span class="math inline">\(\epsilon\)</span> or <span class="math inline">\(z\)</span>), so it must output a single vector at <span class="math inline">\((x, t)\)</span>.</li>
+<li><strong>Magenta arrow (<span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span>):</strong> under squared error, the unique minimiser over noisy targets is their mean, <span class="math inline">\(\E_{z\sim p(z\mid x,t)}[\cond{u^{\text{target}}_t(x\mid z)}] = \marg{u^{\text{target}}_t(x)}\)</span>.</li>
+</ul>
+<div class="keybox yellow accentkey" style="margin:0.45em 0 0 0;padding:0.42em 0.85em;">
+<p><strong>Takeaway:</strong> In real training, this exact averaging happens simultaneously at random <span class="math inline">\((x, t)\)</span> everywhere, learning the full marginal field <span class="math inline">\(\marg{u^{\text{target}}_t}\)</span> without ever computing the posterior integral.</p>
+</div>
+</div>
+</section>
+<section id="heuns-method" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Heun’s method</h2>
+<p>Predict with Euler, then correct with the average slope:</p>
+<p><span class="math display">\[
+\begin{aligned}
+X'_{t+h} &amp;= X_t + h\,u_t(X_t) &amp;&amp;\text{(initial guess, an Euler step)}\\
+X_{t+h} &amp;= X_t + \tfrac h2\big(u_t(X_t) + u_{t+h}(X'_{t+h})\big) &amp;&amp;\text{(average of the two slopes)}
+\end{aligned}
+\]</span></p>
+<p>Second-order accurate: error <span class="math inline">\(\mathcal O(h^2)\)</span> instead of <span class="math inline">\(\mathcal O(h)\)</span>, for 2 network evaluations per step. The midpoint method is a similar choice that works well for flow models.</p>
+</section>
+<section id="a-worked-example" class="slide level2 smaller" data-visibility="uncounted">
+<h2>A worked example</h2>
+<p>Linear vector field <span class="math inline">\(u_t(x) = -\theta x\)</span>, with <span class="math inline">\(\theta&gt;0\)</span>. Guess: <span class="math inline">\(\psi_t(x_0) = e^{-\theta t}x_0\)</span>.</p>
+<div class="fragment">
+<p>Check the initial condition: <span class="math inline">\(\psi_0(x_0) = x_0\)</span> ✓</p>
+</div>
+<div class="fragment">
+<p>Check the ODE: <span class="math display">\[
+\frac{d}{dt}\psi_t(x_0) = \frac{d}{dt}\big(e^{-\theta t}x_0\big) = -\theta\, e^{-\theta t}x_0 = -\theta\,\psi_t(x_0) = u_t\big(\psi_t(x_0)\big) \;✓
+\]</span></p>
+</div>
+<div class="fragment">
+<div class="keybox pink">
+<p>In general we <strong>cannot</strong> solve for <span class="math inline">\(\psi_t\)</span> in closed form, so we simulate.</p>
+</div>
+</div>
+</section>
+<section id="simulating-an-ode-eulers-method" class="slide level2" data-visibility="uncounted">
+<h2>Simulating an ODE: Euler’s method</h2>
+<p><span class="math display">\[
+X_{t+h} = X_t + h\,u_t(X_t), \qquad h = \tfrac1n
+\]</span></p>
+<div class="fm-widget" data-widget="euler-steps">
+
+</div>
+</section>
+<section id="flow-models" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Flow models</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Make the vector field a <strong>neural network</strong> <span class="math inline">\(\net{u^\theta_t}\)</span> and start from noise: <span class="math display">\[
+X_0 \sim \pinit = \N(0,I),\qquad \frac{d}{dt}X_t = \net{u^\theta_t}(X_t)
+\]</span></p>
+<div class="fragment">
+<div class="keybox yellow">
+<p><strong>Goal:</strong> <span class="math inline">\(\;X_1 \sim \pdata\)</span>.</p>
+</div>
+<div class="fragment">
+<ul>
+<li>the network is the <strong>vector field</strong>, not the flow</li>
+<li>randomness only comes from <span class="math inline">\(X_0\)</span></li>
+<li>sampling = simulate the ODE (Algorithm 1)</li>
+</ul>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-label="1"></a><span class="co"># Algorithm 1: sampling a flow model (Euler)</span></span>
+<span id="cb7-2"><a href="" aria-label="2"></a>x <span class="op">=</span> torch.randn(n_samples, d)          <span class="co"># X_0 ~ p_init</span></span>
+<span id="cb7-3"><a href="" aria-label="3"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(n_steps):</span>
+<span id="cb7-4"><a href="" aria-label="4"></a>    t <span class="op">=</span> i <span class="op">/</span> n_steps</span>
+<span id="cb7-5"><a href="" aria-label="5"></a>    x <span class="op">=</span> x <span class="op">+</span> (<span class="dv">1</span> <span class="op">/</span> n_steps) <span class="op">*</span> u_theta(x, t)</span>
+<span id="cb7-6"><a href="" aria-label="6"></a><span class="cf">return</span> x                               <span class="co"># X_1 ≈ p_data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+<div class="fragment">
+<div class="center">
+<p><strong>How do we train <span class="math inline">\(\net{u^\theta_t}\)</span> so that <span class="math inline">\(X_1\sim\pdata\)</span>?</strong> We need a <strong>target</strong> vector field.</p>
+</div>
+</div>
+</section></section>
+<section>
+<section id="probability-paths" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>Probability paths</h1>
+
+</section>
+<section id="conditional-probability-path" class="slide level2" data-visibility="uncounted">
+<h2>Conditional probability path</h2>
+<p>We know <span class="math inline">\(X_0\sim\pinit\)</span> and want <span class="math inline">\(X_1\sim\pdata\)</span>. <strong>What happens in between is up to us.</strong></p>
+<div class="fragment">
+<p>Start small: a path towards <strong>a single data point</strong> <span class="math inline">\(z\)</span>:</p>
+<p><span class="math display">\[
+\cond{p_t(\cdot\mid z)}:\qquad p_0(\cdot\mid z) = \pinit, \qquad p_1(\cdot\mid z) = \delta_z
+\]</span></p>
+</div>
+<div class="fragment">
+<div class="keybox blue">
+<p><strong>Gaussian conditional path</strong> (used by essentially all state-of-the-art models): <span class="math display">\[
+\cond{p_t(\cdot\mid z)} = \N\big(\alpha_t z,\;\beta_t^2 I\big),\qquad \alpha_0=\beta_1=0,\quad \alpha_1=\beta_0=1
+\]</span> <strong>CondOT:</strong> <span class="math inline">\(\alpha_t = t,\ \beta_t = 1-t\)</span>. Sampling: <span class="math inline">\(\;x = \alpha_t z + \beta_t\epsilon\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="marginal-probability-path" class="slide level2" data-visibility="uncounted">
+<h2>Marginal probability path</h2>
+<p>Now average over the data: first <span class="math inline">\(z\sim\pdata\)</span>, then <span class="math inline">\(x\sim \cond{p_t(\cdot\mid z)}\)</span>:</p>
+<p><span class="math display">\[
+\marg{p_t(x)} = \int \cond{p_t(x\mid z)}\;\pdata(z)\,dz
+\]</span></p>
+<div class="columns">
+<div class="column" style="width:40%;">
+<div class="fragment small">
+<ul>
+<li><span class="math inline">\(\marg{p_0} = \pinit\)</span> and <span class="math inline">\(\marg{p_1} = \pdata\)</span>: noise turns into data ✓</li>
+<li>we can <strong>sample</strong> <span class="math inline">\(\marg{p_t}\)</span> easily: <span class="math inline">\(x = t z + (1-t)\epsilon\)</span></li>
+<li>we <strong>cannot evaluate</strong> its density (the integral is intractable)</li>
+</ul>
+</div>
+</div><div class="column" style="width:60%;">
+<div class="fragment">
+<p><img data-src="assets/figs/prob_paths.png" style="width:100.0%"></p>
+</div>
+</div></div>
+</section>
+<section id="explore-probability-paths" class="slide level2" data-visibility="uncounted">
+<h2>Explore: probability paths</h2>
+<div class="fm-widget" data-widget="prob-path">
+
+</div>
+</section></section>
+<section>
+<section id="conditional-marginal-vector-fields" class="title-slide slide level1 center" data-visibility="uncounted">
+<h1>Conditional &amp; marginal vector fields</h1>
+
+</section>
+<section id="conditional-vector-field" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Conditional vector field</h2>
+<p>Find <span class="math inline">\(\cond{u_t(x\mid z)}\)</span> whose ODE produces the conditional path: <span class="math inline">\(\;X_0\sim\pinit,\ \dot X_t = \cond{u_t(X_t\mid z)} \Rightarrow X_t\sim \cond{p_t(\cdot\mid z)}\)</span>.</p>
+<div class="fragment">
+<p>For the Gaussian path, the flow is simply <span class="math inline">\(\psi_t(x_0\mid z) = \alpha_t z + \beta_t x_0\)</span>, so <span class="math inline">\(X_t\sim\N(\alpha_t z,\beta_t^2 I)\)</span> ✓. Differentiate in <span class="math inline">\(t\)</span>:</p>
+<p><span class="math display">\[
+\frac{d}{dt}\psi_t(x_0\mid z) = \dot\alpha_t z + \dot\beta_t x_0 \overset{!}{=} \cond{u_t}\big(\psi_t(x_0\mid z)\mid z\big)
+\]</span></p>
+</div>
+<div class="fragment">
+<p>Substitute <span class="math inline">\(x = \alpha_t z + \beta_t x_0\)</span>, i.e.&nbsp;<span class="math inline">\(x_0 = (x-\alpha_t z)/\beta_t\)</span>:</p>
+<p><span class="math display">\[
+\cond{u_t(x\mid z)} = \Big(\dot\alpha_t - \frac{\dot\beta_t}{\beta_t}\alpha_t\Big) z + \frac{\dot\beta_t}{\beta_t}\,x
+\;\;\overset{\text{CondOT}}{=}\;\; \frac{z - x}{1-t}
+\]</span></p>
+</div>
+<div class="fragment">
+<div class="keybox blue">
+<p>“Point at <span class="math inline">\(z\)</span>, and hurry up as <span class="math inline">\(t\to 1\)</span>.” Every noise sample ends at <span class="math inline">\(z\)</span>, so on its own this is useless for generation.</p>
+</div>
+</div>
+</section>
+<section id="the-marginalisation-trick" class="slide level2 smaller" data-visibility="uncounted">
+<h2>The marginalisation trick</h2>
+<div class="keybox pink">
+<p><strong>Theorem (marginalisation trick).</strong> The <strong>marginal vector field</strong> <span class="math display">\[
+\marg{u_t(x)} = \int \cond{u_t(x\mid z)}\;\underbrace{\frac{\cond{p_t(x\mid z)}\,\pdata(z)}{\marg{p_t(x)}}}_{\text{posterior } p(z\mid x,t)}\;dz
+\]</span> generates the marginal path: <span class="math inline">\(\;X_0\sim\pinit,\ \dot X_t = \marg{u_t(X_t)} \;\Rightarrow\; X_t\sim \marg{p_t}\)</span>. In particular <span class="math inline">\(X_1\sim\pdata\)</span>.</p>
+</div>
+<div class="fragment">
+<p><strong>Read it as an average:</strong> for every data point <span class="math inline">\(z\)</span>, take the direction that leads to <span class="math inline">\(z\)</span>, weight it by how plausible it is that <span class="math inline">\(x\)</span> “came from” <span class="math inline">\(z\)</span> (Bayes’ rule), and add them up.</p>
+</div>
+<div class="fragment">
+<p>For a finite dataset <span class="math inline">\(\{z_i\}\)</span> and CondOT, the posterior is a softmax: <span class="math display">\[
+w_i(x,t) = \operatorname{softmax}_i\Big(-\frac{\|x - t z_i\|^2}{2(1-t)^2}\Big),\qquad
+\marg{u_t(x)} = \sum_i w_i(x,t)\,\frac{z_i - x}{1-t}
+\]</span></p>
+<div class="cite">
+<p>Lipman et al.&nbsp;2022 · Liu et al.&nbsp;2022 · Albergo &amp; Vanden-Eijnden 2022</p>
+</div>
+</div>
+</section>
+<section id="explore-the-marginal-vector-field" class="slide level2" data-visibility="uncounted">
+<h2>Explore: the marginal vector field</h2>
+<div class="fm-widget" data-widget="marginal-field">
+
+</div>
+</section>
+<section id="why-it-works-the-continuity-equation" class="slide level2 smaller" data-visibility="uncounted">
+<h2>Why it works: the continuity equation</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="keybox">
+<p><strong>Continuity equation.</strong> A flow with field <span class="math inline">\(u_t\)</span> moves <span class="math inline">\(X_t\sim p_t\)</span> exactly when <span class="math display">\[
+\partial_t p_t(x) = -\operatorname{div}\big(p_t\,u_t\big)(x)
+\]</span></p>
+</div>
+<p>Change of mass at <span class="math inline">\(x\)</span> <span class="math inline">\(=\)</span> net <strong>inflow</strong> of probability. Mass is conserved.</p>
+</div><div class="column" style="width:45%;">
+<div class="small">
+<p><strong>Proof sketch of the trick.</strong> Check it for <span class="math inline">\(\marg{u_t}\)</span>: <span class="math display">\[
+\begin{aligned}
+\partial_t \marg{p_t}(x) &amp;= \textstyle\int \partial_t \cond{p_t(x\mid z)}\,\pdata(z)\,dz\\
+&amp;\overset{\text{cond.}}{=} \textstyle\int -\operatorname{div}\big(\cond{p_t(\cdot|z)\,u_t(\cdot|z)}\big)(x)\,\pdata(z)\,dz\\
+&amp;= -\operatorname{div}\Big(\textstyle\int \cond{p_t(x|z)\,u_t(x|z)}\,\pdata(z)\,dz\Big)\\
+&amp;= -\operatorname{div}\big(\marg{p_t\,u_t}\big)(x) \quad ✓
+\end{aligned}
+\]</span> (last step: multiply and divide by <span class="math inline">\(\marg{p_t(x)}\)</span>, then use the definition of <span class="math inline">\(\marg{u_t}\)</span>.)</p>
+</div>
+</div></div>
+</section>
+<section id="explore-conditional-vs-marginal-ode" class="slide level2" data-visibility="uncounted">
+<h2>Explore: conditional vs marginal ODE</h2>
+<div class="fm-widget" data-widget="cond-vs-marg-ode">
+
+</div>
+</section>
+<section id="a-subtle-point-memorisation" class="slide level2" data-visibility="uncounted">
+<h2>A subtle point: memorisation</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><img data-src="assets/figs/memorisation.png" style="width:100.0%"></p>
+</div><div class="column" style="width:45%;">
+<div class="small">
+<p>With a <strong>finite</strong> dataset, the <em>exact</em> marginal field is a perfect copy machine: every sample lands <strong>on a training point</strong>.</p>
+<div class="fragment">
+<p>A neural network <span class="math inline">\(\net{u^\theta_t}\)</span> can’t represent this spiky field exactly. Its <strong>smooth inductive bias</strong> is what lets it <strong>generalise</strong> to new samples.</p>
+<div class="fragment">
+<div class="keybox smaller">
+<p>The “right answer” of the theory is the empirical distribution. Generalisation is a property of the <strong>model and its training</strong>, which is an active research topic.</p>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="the-flow-matching-loss-alternate-animation" class="slide level2 smaller" data-visibility="uncounted">
+<h2>The flow matching loss (alternate animation)</h2>
+<div class="columns" style="margin-top:0.4em;align-items:center;">
+<div class="column" style="width:52%;">
+<div class="cfm-intuition-col">
+<div class="keybox blue" style="margin:0;padding:0.42em 0.8em;font-size:0.92em;">
+<p><span class="math display">\[\mathcal L_{\text{CFM}}(\theta) = \E_{t\sim \mathcal U[0,1],\; z\sim \pdata,\; x\sim \cond{p_t(\cdot\mid z)}}\!\Big[\big\|\net{u^\theta_t(x)} - \cond{u^{\text{target}}_t(x\mid z)}\big\|^2\Big]\]</span></p>
+</div>
+<div>
+<p><strong>But wait:</strong> what sense does it make to regress against the <em>conditional</em> vector field <span class="math inline">\(\cond{u^{\text{target}}_t(x\mid z)}\)</span> if it’s the <em>marginal</em> vector field <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span> we care about?</p>
+</div>
+<div class="fragment">
+<div class="keybox yellow accentkey" style="margin:0;padding:0.5em 0.85em;font-size:0.95em;line-height:1.38;">
+<p>As it turns out, by explicitly regressing against the <strong>tractable, conditional</strong> vector field <span class="math inline">\(\cond{u^{\text{target}}_t(x\mid z)}\)</span>, we are <strong>implicitly regressing against the intractable, marginal</strong> vector field <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span>.</p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:48%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/cfm_implicit_marginal.mp4" style="width:100%;border-radius:8px">
+</video>
+<div class="smaller center muted">
+<p>Regressing <span class="math inline">\(\net{u^\theta_t(x)}\)</span> (green) onto random conditional targets <span class="math inline">\(\cond{u^{\text{target}}_t(x\mid z)}\)</span> (blue) pulls it onto the marginal field <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span> (magenta).</p>
+</div>
+</div></div>
+</section>
+<section id="what-does-the-network-regress-onto" class="slide level2" data-visibility="uncounted">
+<h2>What does the network regress onto?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="assets/figs/cfm_targets.png" style="width:100.0%"></p>
+</div><div class="column" style="width:50%;">
+<div class="small">
+<p>At a given <span class="math inline">\((x,t)\)</span> the training targets <span class="math inline">\(\cond{u_t(x\mid z)}\)</span> point to <strong>many different</strong> data points (blue).</p>
+<div class="fragment">
+<p>Squared loss ⇒ the network learns their <strong>average</strong>, <span class="math inline">\(\net{u^\theta_t} \approx \marg{u_t}\)</span> (green ≈ magenta).</p>
+<div class="fragment">
+<p>That’s why the CFM loss <strong>never reaches zero</strong>:</p>
+<p><img data-src="assets/figs/cfm_loss.png" style="width:85.0%"></p>
+</div>
+</div>
+</div>
+</div></div>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 5.0e-2,
+
+        math: {
+          mathjax: 'js/mathjax/tex-svg-full.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <!-- data exported by flow_matching_artefacts.ipynb (section 13) + interactive widgets -->
+    <script src="js/fm-data.js"></script>
+    <script src="js/fm-widgets.js"></script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
