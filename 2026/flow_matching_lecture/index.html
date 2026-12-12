@@ -100,7 +100,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-46b006560faeb2b7fe05db120161550b.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-fe09e8f49bfd2003c3271b69c3e747a7.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -1101,13 +1101,13 @@ Marginal <span class="math inline">\(\marg{p_t}\)</span>, <span class="math inli
 <p><strong>1. Conditional path:</strong> choose <span class="math inline">\(\cond{p_t(\cdot\mid z)}\)</span> from noise to one point <span class="math inline">\(z\)</span>, e.g.&nbsp;<span class="math inline">\(\;x_t = t z + (1-t)\epsilon\)</span>.</p>
 </div>
 <div class="sum-card s-marg">
-<p><strong>2. Marginal path:</strong> average <span class="math inline">\(\cond{p_t(\cdot\mid z)}\)</span> over <span class="math inline">\(z \sim \pdata\)</span> (sample <span class="math inline">\(z \sim \pdata\)</span>, then <span class="math inline">\(x_t \sim \cond{p_t(\cdot\mid z)}\)</span>) to get <span class="math inline">\(\marg{p_t}\)</span> from <span class="math inline">\(\pinit\)</span> to <span class="math inline">\(\pdata\)</span>.</p>
+<p><strong>2. Marginal path <span class="intract">(intractable)</span>:</strong> average <span class="math inline">\(\cond{p_t(\cdot\mid z)}\)</span> over <span class="math inline">\(z \sim \pdata\)</span> (sample <span class="math inline">\(z \sim \pdata\)</span>, then <span class="math inline">\(x_t \sim \cond{p_t(\cdot\mid z)}\)</span>) to get <span class="math inline">\(\marg{p_t}\)</span> from <span class="math inline">\(\pinit\)</span> to <span class="math inline">\(\pdata\)</span>.</p>
 </div>
 <div class="sum-card s-blue">
 <p><strong>3. Conditional vector field:</strong> known in closed form, e.g.&nbsp;<span class="math inline">\(\;\cond{u^{\text{target}}_t(x_t\mid z)} = z - \epsilon\)</span>.</p>
 </div>
 <div class="sum-card s-marg">
-<p><strong>4. Marginal vector field:</strong> the posterior average <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span> generates <span class="math inline">\(\marg{p_t}\)</span>, warping <span class="math inline">\(\pinit\)</span> into <span class="math inline">\(\pdata\)</span>.</p>
+<p><strong>4. Marginal vector field <span class="intract">(intractable)</span>:</strong> the posterior average <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span> generates <span class="math inline">\(\marg{p_t}\)</span>, warping <span class="math inline">\(\pinit\)</span> into <span class="math inline">\(\pdata\)</span>.</p>
 </div>
 <div class="sum-card s-green">
 <p><strong>5. Train:</strong> regress <span class="math inline">\(\net{u^\theta_t}\)</span> onto the <em>conditional</em> field (<span class="math inline">\(\mathcal L_{\text{CFM}}\)</span>); identical gradients learn <span class="math inline">\(\marg{u^{\text{target}}_t}\)</span>.</p>
@@ -1132,24 +1132,38 @@ Marginal <span class="math inline">\(\marg{p_t}\)</span>, <span class="math inli
 <h1>Part 2: Guidance, scaling up &amp; perspectives</h1>
 
 </section>
-<section id="recap-of-part-1" class="slide level2">
+<section id="recap-of-part-1" class="slide level2 smaller">
 <h2>Recap of Part 1</h2>
-<div class="columns">
-<div class="column" style="width:55%;">
-<div class="keybox smaller">
-<ol type="1">
-<li><strong>Conditional path</strong> to one data point: <span class="math inline">\(x = tz + (1-t)\epsilon\)</span>, i.e.&nbsp;<span class="math inline">\(\cond{p_t(x|z)} = \N(tz,(1-t)^2I)\)</span>.</li>
-<li><strong>Conditional field</strong> in closed form: <span class="math inline">\(\cond{u_t(x|z)} = \frac{z-x}{1-t}\)</span>.</li>
-<li><strong>Marginal field</strong> = posterior average, <span class="math inline">\(\marg{u_t(x)} = \E[\cond{u_t(x|z)} \mid x]\)</span>. It turns <span class="math inline">\(\pinit\)</span> into <span class="math inline">\(\pdata\)</span>.</li>
-<li><strong>Train</strong> with plain regression: <span class="math inline">\(\E\,\|\net{u^\theta_t}(tz+(1-t)\epsilon) - (z-\epsilon)\|^2\)</span>.</li>
-<li><strong>Sample</strong> with an ODE: <span class="math inline">\(\dot X_t = \net{u^\theta_t}(X_t)\)</span>, <span class="math inline">\(X_0\sim\N(0,I)\)</span>.</li>
-</ol>
+<div class="columns" style="margin-top:0.3em;align-items:center;">
+<div class="column" style="width:53%;">
+<div class="sum-steps">
+<div class="sum-card s-blue">
+<p><strong>1. Conditional path:</strong> choose <span class="math inline">\(\cond{p_t(\cdot\mid z)}\)</span> from noise to one point <span class="math inline">\(z\)</span>, e.g.&nbsp;<span class="math inline">\(\;x_t = t z + (1-t)\epsilon\)</span>.</p>
 </div>
-</div><div class="column" style="width:45%;">
-<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/hero_flow.mp4" width="400" style="display:block;margin:auto">
+<div class="sum-card s-marg">
+<p><strong>2. Marginal path <span class="intract">(intractable)</span>:</strong> average <span class="math inline">\(\cond{p_t(\cdot\mid z)}\)</span> over <span class="math inline">\(z \sim \pdata\)</span> (sample <span class="math inline">\(z \sim \pdata\)</span>, then <span class="math inline">\(x_t \sim \cond{p_t(\cdot\mid z)}\)</span>) to get <span class="math inline">\(\marg{p_t}\)</span> from <span class="math inline">\(\pinit\)</span> to <span class="math inline">\(\pdata\)</span>.</p>
+</div>
+<div class="sum-card s-blue">
+<p><strong>3. Conditional vector field:</strong> known in closed form, e.g.&nbsp;<span class="math inline">\(\;\cond{u^{\text{target}}_t(x_t\mid z)} = z - \epsilon\)</span>.</p>
+</div>
+<div class="sum-card s-marg">
+<p><strong>4. Marginal vector field <span class="intract">(intractable)</span>:</strong> the posterior average <span class="math inline">\(\marg{u^{\text{target}}_t(x)}\)</span> generates <span class="math inline">\(\marg{p_t}\)</span>, warping <span class="math inline">\(\pinit\)</span> into <span class="math inline">\(\pdata\)</span>.</p>
+</div>
+<div class="sum-card s-green">
+<p><strong>5. Train:</strong> regress <span class="math inline">\(\net{u^\theta_t}\)</span> onto the <em>conditional</em> field (<span class="math inline">\(\mathcal L_{\text{CFM}}\)</span>); identical gradients learn <span class="math inline">\(\marg{u^{\text{target}}_t}\)</span>.</p>
+</div>
+<div class="sum-card s-data">
+<p><strong>6. Sample:</strong> draw <span class="math inline">\(X_0 \sim \N(0, I)\)</span> and solve <span class="math inline">\(\;\frac{dX_t}{dt} = \net{u^\theta_t}(X_t)\)</span> with an ODE solver (e.g.&nbsp;Euler).</p>
+</div>
+</div>
+</div><div class="column" style="width:47%;">
+<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/cfm_recipe.mp4" style="width:100%;border-radius:10px;box-shadow:0 4px 14px rgba(28,40,51,0.10);">
 </video>
+<div class="smaller center muted">
+<p>Full circle: corrupt, regress onto <span class="math inline">\(z - \epsilon\)</span>, and sample via Euler steps.</p>
+</div>
 </div></div>
-<div class="small">
+<div class="sum-today-line">
 <p><strong>Today:</strong> <strong>guidance</strong> (how text-to-image follows prompts), <strong>scaling up</strong> (latent FM, VAEs, DiT/CLIP, Stable Diffusion 3), and <strong>future perspectives</strong>. <em>(Diffusion, SDEs &amp; score matching are included in the Extra slides at the end.)</em></p>
 </div>
 </section></section>
@@ -1538,15 +1552,15 @@ X_0 \sim \pinit \;\;\longrightarrow\;\; \frac{dX_t}{dt} = (1 - \marg{w})\,\net{u
 
 </div>
 </section>
-<section id="cfg-on-images-88-digits" class="slide level2 nostretch">
-<h2>CFG on images: 8×8 digits</h2>
+<section id="cfg-on-images-2828-mnist" class="slide level2 nostretch">
+<h2>CFG on images: 28×28 MNIST</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="assets/figs/digits_cfg.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+<p><img data-src="assets/figs/mnist_cfg.png" class="quarto-figure quarto-figure-center" style="margin:0.1em auto 0.2em auto;;width:85.0%"></p>
 </figure>
 </div>
-<div class="small center">
-<p>Flow matching on <code>sklearn</code> 8×8 digits (64-dim); row <span class="math inline">\(k\)</span> is conditioned on digit <span class="math inline">\(k\)</span>. Guidance makes each row clearly its digit.</p>
+<div class="smaller center" style="margin-top:0.15em;line-height:1.3;">
+<p>Flow matching (Small U-Net CNN, CondOT, <span class="math inline">\(\eta = 0.15\)</span>) on 28×28 MNIST with <strong>shared initial noise</strong> <span class="math inline">\(X_0\)</span> across panels; row <span class="math inline">\(y\)</span> is conditioned on digit <span class="math inline">\(y\)</span>. <br>Student walkthrough notebook: <code>mnist_cfg_flow_matching.ipynb</code></p>
 </div>
 </section></section>
 <section>

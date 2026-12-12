@@ -6,6 +6,10 @@ Student slides for the COMP0188 guest lecture on Deep Generative Modeling.
 
 - **GitHub Pages:** [Open interactive slides](https://r-icntay.github.io/COMP0188-Deep-Representations-and-Learning/2026/flow_matching_lecture/)
 
+## Companion Notebook
+
+- [mnist_cfg_flow_matching.ipynb](mnist_cfg_flow_matching.ipynb): step-by-step PyTorch walkthrough of everything the lecture covered by training a compact class-conditioned U-Net with CondOT Flow Matching and Classifier-Free Guidance on 28x28 MNIST.
+
 ## View Locally
 
 Because the slides include interactive widgets, local MathJax, and embedded videos, serve this folder over HTTP rather than opening `index.html` directly via `file://`:
