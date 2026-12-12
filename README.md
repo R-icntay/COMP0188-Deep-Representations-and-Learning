@@ -3,6 +3,7 @@
 Teaching materials, slides, and lab notebooks for **COMP0188: Deep Representations and Learning** at UCL Computer Science.
 
 ## 2026 Materials (`2026/`)
+To be updated soon
 
 
 ## 2025 Archive (`2025/`)
