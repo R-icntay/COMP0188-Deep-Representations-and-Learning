@@ -100,7 +100,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-fe09e8f49bfd2003c3271b69c3e747a7.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-aa2579a38b0a296472643bc15dd36fa5.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -280,9 +280,6 @@
 <li>Training with conditional flow matching</li>
 </ol>
 <p><strong>Part 2: guidance, scaling up and perspectives</strong></p>
-</div>
-<div class="keybox smaller">
-<p>Notebook with every animation: <code>flow_matching_artefacts.ipynb</code>. Section titles match these slides.</p>
 </div>
 </div></div>
 </section>
@@ -613,8 +610,10 @@
 </div>
 </div><div class="column" style="width:53%;">
 <div class="r-stack">
-<p><img src="assets/figs/cfm_recipe_static.png" style="width:100%;max-width:none;max-height:none;margin:0;border-radius:8px;"></p>
-<video data-autoplay="" loop="" muted="" playsinline="" src="assets/anims/cfm_recipe.mp4" class="fragment" data-fragment-index="4" style="width:100%;max-width:none;max-height:none;margin:0;border-radius:8px;">
+<div>
+<img src="assets/figs/cfm_recipe_static.png" style="display:block;width:100%;max-width:none;max-height:none;margin:0;border-radius:8px;">
+</div>
+<video loop="" muted="" playsinline="" preload="auto" data-fragment-play="" src="assets/anims/cfm_recipe.mp4" class="fragment" data-fragment-index="3" style="display:block;width:100%;max-width:none;max-height:none;margin:0;border-radius:8px;">
 </video>
 </div>
 <div class="smaller center muted">
@@ -1347,7 +1346,7 @@ p_t(x \mid y) = \frac{p_t(x)\,p_t(y \mid x)}{p_t(y)}
 </section>
 <section id="classifier-guidance-scaling-limitations" class="slide level2">
 <h2>Classifier guidance: scaling &amp; limitations</h2>
-<div class="cg-body">
+<div class="cg-body cg-lim">
 <div class="keybox blue">
 <p><strong>Scaling up the prompt contribution (classifier guidance):</strong></p>
 <p>Because vanilla guidance fits <span class="math inline">\(y\)</span> too weakly, amplify the <span class="math inline">\(\nabla_{X_t} \log p_\phi(y \mid X_t, t)\)</span> term with a <strong>guidance scale</strong> <span class="math inline">\(\marg{w} &gt; 1\)</span>: <span class="math display">\[
@@ -1560,7 +1559,7 @@ X_0 \sim \pinit \;\;\longrightarrow\;\; \frac{dX_t}{dt} = (1 - \marg{w})\,\net{u
 </figure>
 </div>
 <div class="smaller center" style="margin-top:0.15em;line-height:1.3;">
-<p>Flow matching (Small U-Net CNN, CondOT, <span class="math inline">\(\eta = 0.15\)</span>) on 28×28 MNIST with <strong>shared initial noise</strong> <span class="math inline">\(X_0\)</span> across panels; row <span class="math inline">\(y\)</span> is conditioned on digit <span class="math inline">\(y\)</span>. <br>Student walkthrough notebook: <code>mnist_cfg_flow_matching.ipynb</code></p>
+<p>Flow matching (Small U-Net CNN, CondOT, <span class="math inline">\(\eta = 0.15\)</span>) on 28×28 MNIST with <strong>shared initial noise</strong> <span class="math inline">\(X_0\)</span> across panels; row <span class="math inline">\(y\)</span> is conditioned on digit <span class="math inline">\(y\)</span>. <br>Student walkthrough notebook: <a href="https://github.com/R-icntay/COMP0188-Deep-Representations-and-Learning/blob/main/2026/flow_matching_lecture/mnist_cfg_flow_matching.ipynb" target="_blank" data-preview-link="false"><code>mnist_cfg_flow_matching.ipynb</code></a></p>
 </div>
 </section></section>
 <section>

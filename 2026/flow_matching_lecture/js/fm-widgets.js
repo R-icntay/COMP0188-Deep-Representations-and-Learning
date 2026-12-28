@@ -442,6 +442,48 @@
     return loop;
   };
 
+  // --------------------------------------------------- fragment video control
+  function getFragmentVideos(root) {
+    if (!root) return [];
+    if (root.matches && root.matches('video[data-fragment-play]')) return [root];
+    return root.querySelectorAll ? Array.from(root.querySelectorAll('video[data-fragment-play]')) : [];
+  }
+  function resetVideo(v) {
+    v.pause();
+    try { v.currentTime = 0; } catch (_) {}
+  }
+  function syncFragmentVideos() {
+    const cur = window.Reveal && Reveal.getCurrentSlide ? Reveal.getCurrentSlide() : null;
+    document.querySelectorAll('video[data-fragment-play]').forEach(v => {
+      const frag = v.closest('.fragment');
+      const sec = v.closest('section');
+      const onSlide = cur && sec && cur === sec;
+      const shown = !frag || frag.classList.contains('visible');
+      if (onSlide && shown) {
+        try { v.currentTime = 0; } catch (_) {}
+        v.play().catch(() => {});
+      } else {
+        resetVideo(v);
+      }
+    });
+  }
+  function hookFragmentVideos() {
+    if (!window.Reveal) return;
+    Reveal.on('fragmentshown', e => {
+      const frags = e.fragments || (e.fragment ? [e.fragment] : []);
+      frags.forEach(f => getFragmentVideos(f).forEach(v => {
+        try { v.currentTime = 0; } catch (_) {}
+        v.play().catch(() => {});
+      }));
+    });
+    Reveal.on('fragmenthidden', e => {
+      const frags = e.fragments || (e.fragment ? [e.fragment] : []);
+      frags.forEach(f => getFragmentVideos(f).forEach(resetVideo));
+    });
+    Reveal.on('slidechanged', syncFragmentVideos);
+    if (Reveal.isReady && Reveal.isReady()) syncFragmentVideos(); else Reveal.on('ready', syncFragmentVideos);
+  }
+
   // ------------------------------------------------------------------ lifecycle
   const instances = [];
   function mountAll() {
@@ -459,6 +501,7 @@
     });
   }
   function init() {
+    hookFragmentVideos();
     if (!DATA) { console.error('FM_DATA missing: run section 13 of the notebook'); return; }
     mountAll();
     if (window.Reveal) {
